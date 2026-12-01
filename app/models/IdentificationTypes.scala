@@ -23,13 +23,13 @@ import play.api.libs.json.{Format, Json}
 case class IdentificationType(nino: Option[String], passport: Option[PassportType], address: Option[AddressType])
 
 object IdentificationType {
-  implicit val identificationTypeFormat: Format[IdentificationType] = Json.format[IdentificationType]
+  given identificationTypeFormat: Format[IdentificationType] = Json.format[IdentificationType]
 }
 
 case class IdentificationOrgType(utr: Option[String], address: Option[AddressType])
 
 object IdentificationOrgType {
-  implicit val identificationOrgTypeFormat: Format[IdentificationOrgType] = Json.format[IdentificationOrgType]
+  given identificationOrgTypeFormat: Format[IdentificationOrgType] = Json.format[IdentificationOrgType]
 }
 
 case class PassportType(
@@ -40,7 +40,7 @@ case class PassportType(
 )
 
 object PassportType {
-  implicit val passportTypeFormat: Format[PassportType] = Json.format[PassportType]
+  given passportTypeFormat: Format[PassportType] = Json.format[PassportType]
 }
 
 case class AddressType(
@@ -56,7 +56,7 @@ object AddressType {
 
   def isUK(addressType: AddressType): Boolean = addressType.country.toUpperCase == "GB"
 
-  implicit val addressTypeFormat: Format[AddressType] = Json.format[AddressType]
+  given addressTypeFormat: Format[AddressType] = Json.format[AddressType]
 }
 
 case class NameType(firstName: String, middleName: Option[String], lastName: String) {
@@ -71,5 +71,5 @@ case class NameType(firstName: String, middleName: Option[String], lastName: Str
 }
 
 object NameType {
-  implicit val nameTypeFormat: Format[NameType] = Json.format[NameType]
+  given nameTypeFormat: Format[NameType] = Json.format[NameType]
 }

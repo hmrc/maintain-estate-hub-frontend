@@ -17,9 +17,10 @@
 package forms.declaration
 
 import forms.Validation
-import forms.helpers.FormHelper._
+import forms.helpers.FormHelper.*
 import forms.mappings.Mappings
 import models.NameType
+import org.apache.pekko.japi.Option.some
 import play.api.data.Forms.{mapping, optional}
 import play.api.data.Mapping
 
@@ -51,6 +52,6 @@ trait DeclarationFormProvider extends Mappings {
           regexp(Validation.nameRegex, "declaration.error.lastName.invalid")
         )
       )
-  )(NameType.apply)(NameType.unapply)
+  )(NameType.apply)(nameType => some((nameType.firstName, nameType.middleName, nameType.lastName)))
 
 }

@@ -34,7 +34,7 @@
     administrationPeriodAndPersonalRep: Seq[AnswerSection],
     estateNameAndDeceasedPerson: Seq[AnswerSection],
     prefix: String
-)(implicit request: RequestHeader, messages: Messages)
+)(using   request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages(s"$prefix.title"),

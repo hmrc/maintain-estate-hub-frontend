@@ -23,7 +23,7 @@ import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.mvc.Headers
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.hmrcfrontend.config.ContactFrontendConfig
 import uk.gov.hmrc.play.bootstrap.config.ServicesConfig
 
@@ -58,11 +58,11 @@ class LanguageSwitchControllerSpec extends SpecBase {
 
           val result = route(application, request).value
 
-          status(result) mustEqual SEE_OTHER
+          status(result).mustEqual(SEE_OTHER)
 
-          redirectLocation(result).value mustEqual fakeUrl
+          redirectLocation(result).value.mustEqual(fakeUrl)
 
-          cookies(result).find(_.name == "PLAY_LANG").get.value mustEqual "en"
+          cookies(result).find(_.name == "PLAY_LANG").get.value.mustEqual("en")
 
           application.stop()
         }
@@ -81,9 +81,9 @@ class LanguageSwitchControllerSpec extends SpecBase {
 
           val result = route(application, request).value
 
-          status(result) mustEqual SEE_OTHER
+          status(result).mustEqual(SEE_OTHER)
 
-          redirectLocation(result).value mustEqual fakeUrl
+          redirectLocation(result).value.mustEqual(fakeUrl)
 
           cookies(result).find(_.name == "PLAY_LANG").get.value mustEqual "cy"
 
@@ -103,7 +103,7 @@ class LanguageSwitchControllerSpec extends SpecBase {
 
         val result = route(application, request).value
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual testFrontendAppConfig.loginContinueUrl
 

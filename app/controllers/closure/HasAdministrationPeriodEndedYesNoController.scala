@@ -17,7 +17,7 @@
 package controllers.closure
 
 import com.google.inject.Inject
-import controllers.actions._
+import controllers.actions.*
 import forms.YesNoFormProvider
 import pages.closure.HasAdministrationPeriodEndedYesNoPage
 import play.api.data.Form
@@ -36,7 +36,7 @@ class HasAdministrationPeriodEndedYesNoController @Inject() (
   yesNoFormProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: HasAdministrationPeriodEndedYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[Boolean] = yesNoFormProvider.withPrefix("closure.hasAdministrationPeriodEndedYesNo")
@@ -54,7 +54,7 @@ class HasAdministrationPeriodEndedYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors))),
         value =>
           for {
             updatedAnswers <- Future.fromTry(request.userAnswers.set(HasAdministrationPeriodEndedYesNoPage, value))

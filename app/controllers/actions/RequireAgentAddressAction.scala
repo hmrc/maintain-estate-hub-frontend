@@ -26,7 +26,7 @@ import play.api.mvc.{ActionRefiner, Result}
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class RequireAgentAddressActionImpl @Inject() (implicit val executionContext: ExecutionContext)
+class RequireAgentAddressActionImpl @Inject() ()(using val executionContext: ExecutionContext)
     extends RequireAgentAddressAction {
 
   override protected def refine[A](request: DataRequestWithUTR[A]): Future[Either[Result, AgentRequestWithAddress[A]]] =

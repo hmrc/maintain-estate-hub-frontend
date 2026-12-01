@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import views.html.components.{SubmitButton, ErrorSummary, InputYesNo}
 
 @this(
@@ -25,14 +25,14 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], utr: String)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], utr: String)(using  request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("viewLastDeclaredYesNo.title")}",
     showBackLink = true
 ) {
 
-    @formHelper(action = ViewLastDeclaredAnswersYesNoController.onSubmit(), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.ViewLastDeclaredAnswersYesNoController.onSubmit(), Symbol("autoComplete") -> "off") {
 
         <span class="govuk-caption-xl">@messages("viewLastDeclaredYesNo.subHeading", utr)</span>
 

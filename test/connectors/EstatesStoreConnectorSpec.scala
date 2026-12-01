@@ -33,7 +33,7 @@ class EstatesStoreConnectorSpec
     with ScalaFutures
     with IntegrationPatience {
 
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   "estates store connector" must {
 
@@ -43,7 +43,7 @@ class EstatesStoreConnectorSpec
           Seq(
             "microservice.services.estates-store.port" -> server.port(),
             "auditing.enabled"                         -> false
-          ): _*
+          )*
         )
         .build()
 

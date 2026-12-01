@@ -18,7 +18,7 @@ package base
 
 import java.time.LocalDate
 
-import models._
+import models.*
 
 object FakeData {
 

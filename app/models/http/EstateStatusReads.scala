@@ -18,8 +18,8 @@ package models.http
 
 import models.GetEstate
 import play.api.Logging
-import play.api.http.Status._
-import play.api.libs.json._
+import play.api.http.Status.*
+import play.api.libs.json.*
 import uk.gov.hmrc.http.{HeaderCarrier, HttpReads, HttpResponse}
 import utils.Session
 
@@ -61,7 +61,7 @@ object EstateStatusReads extends Logging {
 
   }
 
-  implicit def httpReads(implicit hc: HeaderCarrier): HttpReads[EstateResponse] =
+  implicit def httpReads(using hc: HeaderCarrier): HttpReads[EstateResponse] =
     (method: String, url: String, response: HttpResponse) => {
       logger.info(
         s"[Session ID: ${Session.id(hc)}] response status received from estates status api: ${response.status}"

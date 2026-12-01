@@ -20,6 +20,7 @@ import forms.Validation
 import forms.helpers.FormHelper._
 import forms.mappings.Mappings
 import models.declaration.UKAddress
+import org.apache.pekko.japi.Option.some
 import play.api.data.Form
 import play.api.data.Forms._
 
@@ -75,7 +76,9 @@ class UKAddressFormProvider @Inject() extends Mappings {
               regexp(Validation.postcodeRegex, "ukAddress.error.postcode.invalidCharacters")
             )
           )
-    )(UKAddress.apply)(UKAddress.unapply)
+    )(UKAddress.apply)((uKAddress: UKAddress) =>
+      some((uKAddress.line1, uKAddress.line2, uKAddress.line3, uKAddress.line4, uKAddress.postcode))
+    )
   )
 
 }

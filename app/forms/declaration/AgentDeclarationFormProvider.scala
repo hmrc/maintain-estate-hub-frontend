@@ -17,8 +17,9 @@
 package forms.declaration
 
 import forms.Validation
-import forms.helpers.FormHelper._
+import forms.helpers.FormHelper.*
 import models.declaration.AgentDeclaration
+import org.apache.pekko.japi.Option.some
 import play.api.data.Form
 import play.api.data.Forms.{mapping, optional}
 
@@ -54,7 +55,17 @@ class AgentDeclarationFormProvider extends DeclarationFormProvider {
               firstError(regexp(Validation.emailRegex, "declaration.error.email.invalid"))
             )
         ).transform(emptyToNone, identity[Option[String]])
-      )(AgentDeclaration.apply)(AgentDeclaration.unapply)
+      )(AgentDeclaration.apply)(agentDeclaration =>
+        Some(
+          (
+            agentDeclaration.name, // Replace with the actual NameType field on AgentDeclaration
+            agentDeclaration.agencyName,
+            agentDeclaration.telephoneNumber,
+            agentDeclaration.crn,
+            agentDeclaration.email
+          )
+        )
+      )
     )
 
 }

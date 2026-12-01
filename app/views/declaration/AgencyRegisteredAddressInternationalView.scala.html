@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.declaration.routes._
+@import controllers.declaration.routes.*
 @import utils.InputOption
 @import views.html.components.{SubmitButton, ErrorSummary, InternationalAddress}
 
@@ -26,7 +26,7 @@
     submitButton: SubmitButton
 )
 
-@(form: Form[_], countryOptions: Seq[InputOption])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], countryOptions: Seq[InputOption])(using   request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("agencyRegisteredAddressInternational.title")}",

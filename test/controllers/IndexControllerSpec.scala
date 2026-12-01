@@ -20,7 +20,7 @@ import base.SpecBase
 import models.FakeUser
 import models.requests.AgentUser
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolment, EnrolmentIdentifier, Enrolments}
 
 class IndexControllerSpec extends SpecBase {
@@ -43,7 +43,7 @@ class IndexControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustBe controllers.routes.UTRController.onPageLoad().url
 
@@ -72,7 +72,7 @@ class IndexControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustBe controllers.routes.EstateStatusController.checkStatus().url
 

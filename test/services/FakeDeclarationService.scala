@@ -24,13 +24,13 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class FakeDeclarationService extends DeclarationService {
 
-  override def declare(utr: String, declaration: IndividualDeclaration)(implicit
+  override def declare(utr: String, declaration: IndividualDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse] =
     Future.successful(TVN("tvn"))
 
-  override def declare(agentRequest: AgentRequestWithAddress[_], declaration: AgentDeclaration)(implicit
+  override def declare(agentRequest: AgentRequestWithAddress[?], declaration: AgentDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse] =
@@ -40,13 +40,13 @@ class FakeDeclarationService extends DeclarationService {
 
 class FakeFailingDeclarationService extends DeclarationService {
 
-  override def declare(utr: String, declaration: IndividualDeclaration)(implicit
+  override def declare(utr: String, declaration: IndividualDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse] =
     Future.successful(InternalServerError)
 
-  override def declare(agentRequest: AgentRequestWithAddress[_], declaration: AgentDeclaration)(implicit
+  override def declare(agentRequest: AgentRequestWithAddress[?], declaration: AgentDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse] =

@@ -23,7 +23,7 @@ import pages.UTRPage
 import pages.closure.HasAdministrationPeriodEndedYesNoPage
 import play.api.data.Form
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.closure.HasAdministrationPeriodEndedYesNoView
 
 class HasAdministrationPeriodEndedYesNoControllerSpec extends SpecBase {
@@ -48,10 +48,9 @@ class HasAdministrationPeriodEndedYesNoControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[HasAdministrationPeriodEndedYesNoView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+      contentAsString(result).mustEqual(view(form)(using request, messages).toString)
 
       application.stop()
     }
@@ -68,10 +67,9 @@ class HasAdministrationPeriodEndedYesNoControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form.fill(validAnswer))(request, messages).toString
+      contentAsString(result).mustEqual(view(form.fill(validAnswer))(using request, messages).toString)
 
       application.stop()
     }
@@ -85,7 +83,7 @@ class HasAdministrationPeriodEndedYesNoControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual routes.AdministrationPeriodEndDateController.onPageLoad().url
 
@@ -101,7 +99,7 @@ class HasAdministrationPeriodEndedYesNoControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual routes.AdministrationPeriodEndDateNeededController.onPageLoad().url
 
@@ -123,8 +121,7 @@ class HasAdministrationPeriodEndedYesNoControllerSpec extends SpecBase {
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm)(using request, messages).toString)
 
       application.stop()
     }
@@ -138,7 +135,7 @@ class HasAdministrationPeriodEndedYesNoControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
 

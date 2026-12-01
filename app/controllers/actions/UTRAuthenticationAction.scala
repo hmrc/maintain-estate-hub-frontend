@@ -35,10 +35,10 @@ class UTRAuthenticationActionImpl @Inject() (val parser: BodyParsers.Default, se
 
   override def refine[A](request: DataRequest[A]): Future[Either[Result, DataRequestWithUTR[A]]] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     request.userAnswers.get(UTRPage) map { utr =>
-      service.authenticateForUtr(utr)(request, hc) map {
+      service.authenticateForUtr(utr)(using request, hc) map {
         case Left(redirect) => Left(redirect)
         case Right(b)       =>
           Right(DataRequestWithUTR(b.request, b.userAnswers, b.user, utr))

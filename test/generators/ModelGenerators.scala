@@ -16,12 +16,12 @@
 
 package generators
 
-import models._
+import models.*
 import org.scalacheck.{Arbitrary, Gen}
 
 trait ModelGenerators {
 
-  implicit lazy val arbitraryWhatIsNext: Arbitrary[WhatIsNext] =
+  given arbitraryWhatIsNext: Arbitrary[WhatIsNext] =
     Arbitrary {
       Gen.oneOf(WhatIsNext.values)
     }

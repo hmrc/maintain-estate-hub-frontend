@@ -17,7 +17,7 @@
 package controllers.closure
 
 import com.google.inject.Inject
-import controllers.actions._
+import controllers.actions.*
 import pages.WhatIsNextPage
 import play.api.i18n.I18nSupport
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -32,7 +32,7 @@ class AdministrationPeriodEndDateNeededController @Inject() (
   actions: Actions,
   val controllerComponents: MessagesControllerComponents,
   view: AdministrationPeriodEndDateNeededView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   def onPageLoad(): Action[AnyContent] = actions.authenticatedForUtr { implicit request =>

@@ -29,7 +29,7 @@ class AgentNotAuthorisedViewSpec extends ViewBehaviours {
 
   private val view: AgentNotAuthorisedView = application.injector.instanceOf[AgentNotAuthorisedView]
 
-  private val applyView: HtmlFormat.Appendable = view.apply(utr = fakeUtr)(fakeRequest, messages)
+  private val applyView: HtmlFormat.Appendable = view.apply(utr = fakeUtr)(using fakeRequest, messages)
 
   "Agent not authorised view" when {
 

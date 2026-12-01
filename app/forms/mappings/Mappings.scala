@@ -25,31 +25,31 @@ import models.Enumerable
 trait Mappings extends Formatters with Constraints {
 
   protected def text(errorKey: String = "error.required"): FieldMapping[String] =
-    of(stringFormatter(errorKey))
+    of(using stringFormatter(errorKey))
 
   protected def int(
     requiredKey: String = "error.required",
     wholeNumberKey: String = "error.wholeNumber",
     nonNumericKey: String = "error.nonNumeric"
   ): FieldMapping[Int] =
-    of(intFormatter(requiredKey, wholeNumberKey, nonNumericKey))
+    of(using intFormatter(requiredKey, wholeNumberKey, nonNumericKey))
 
   protected def postcode(
     requiredKey: String = "error.required",
     invalidKey: String = "error.postcodeInvalid"
   ): FieldMapping[String] =
-    of(postcodeFormatter(requiredKey, invalidKey))
+    of(using postcodeFormatter(requiredKey, invalidKey))
 
   protected def boolean(
     requiredKey: String = "error.required",
     invalidKey: String = "error.boolean"
   ): FieldMapping[Boolean] =
-    of(booleanFormatter(requiredKey, invalidKey))
+    of(using booleanFormatter(requiredKey, invalidKey))
 
-  protected def enumerable[A](requiredKey: String = "error.required", invalidKey: String = "error.invalid")(implicit
+  protected def enumerable[A](requiredKey: String = "error.required", invalidKey: String = "error.invalid")(using
     ev: Enumerable[A]
   ): FieldMapping[A] =
-    of(enumerableFormatter[A](requiredKey, invalidKey))
+    of(using enumerableFormatter[A](requiredKey, invalidKey))
 
   protected def localDate(
     invalidKey: String,
@@ -58,6 +58,6 @@ trait Mappings extends Formatters with Constraints {
     requiredKey: String,
     args: Seq[String] = Seq.empty
   ): FieldMapping[LocalDate] =
-    of(new LocalDateFormatter(invalidKey, allRequiredKey, twoRequiredKey, requiredKey, args))
+    of(using LocalDateFormatter(invalidKey, allRequiredKey, twoRequiredKey, requiredKey, args))
 
 }

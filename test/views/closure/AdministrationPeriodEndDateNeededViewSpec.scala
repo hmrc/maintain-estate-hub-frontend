@@ -25,7 +25,7 @@ class AdministrationPeriodEndDateNeededViewSpec extends ViewBehaviours {
 
     val view = viewFor[AdministrationPeriodEndDateNeededView](Some(emptyUserAnswers))
 
-    val applyView = view.apply()(fakeRequest, messages)
+    val applyView = view.apply()(using fakeRequest, messages)
 
     behave like pageWithBackLink(applyView)
 

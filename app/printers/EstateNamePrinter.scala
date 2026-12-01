@@ -24,9 +24,9 @@ import javax.inject.Inject
 
 class EstateNamePrinter @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  import ImplicitConverters._
+  import ImplicitConverters.*
 
-  def name(correspondence: Correspondence)(implicit messages: Messages): Option[AnswerSection] = {
+  def name(correspondence: Correspondence)(using messages: Messages): Option[AnswerSection] = {
 
     val bound = answerRowConverter.bind()
 

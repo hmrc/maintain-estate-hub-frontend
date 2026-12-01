@@ -19,7 +19,7 @@ package controllers
 import base.SpecBase
 import pages.UTRPage
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.{AgentNotAuthorisedView, OldAgentNotAuthorisedView}
 
 class AgentNotAuthorisedControllerSpec extends SpecBase {
@@ -40,10 +40,9 @@ class AgentNotAuthorisedControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[OldAgentNotAuthorisedView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(fakeUtr)(request, messages).toString
+      contentAsString(result).mustEqual(view(fakeUtr)(using request, messages).toString)
 
       application.stop()
     }
@@ -62,10 +61,9 @@ class AgentNotAuthorisedControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[AgentNotAuthorisedView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(fakeUtr)(request, messages).toString
+      contentAsString(result).mustEqual(view(fakeUtr)(using request, messages).toString)
 
       application.stop()
     }
@@ -78,7 +76,7 @@ class AgentNotAuthorisedControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.UTRController.onPageLoad().url
 

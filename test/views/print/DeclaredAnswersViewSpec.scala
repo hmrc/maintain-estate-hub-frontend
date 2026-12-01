@@ -34,7 +34,7 @@ class DeclaredAnswersViewSpec extends ViewBehaviours {
     "an individual" must {
 
       val applyView: HtmlFormat.Appendable =
-        view.apply("TVN", "27 August 2020", None, Nil, Nil, prefix)(fakeRequest, messages)
+        view.apply("TVN", "27 August 2020", None, Nil, Nil, prefix)(using fakeRequest, messages)
 
       behave like normalPage(
         applyView,
@@ -57,7 +57,7 @@ class DeclaredAnswersViewSpec extends ViewBehaviours {
     "an agent" must {
 
       val applyView: HtmlFormat.Appendable =
-        view.apply("TVN", "27 August 2020", Some("crn"), Nil, Nil, prefix)(fakeRequest, messages)
+        view.apply("TVN", "27 August 2020", Some("crn"), Nil, Nil, prefix)(using fakeRequest, messages)
 
       behave like normalPage(
         applyView,
@@ -84,7 +84,7 @@ class DeclaredAnswersViewSpec extends ViewBehaviours {
     val prefix: String = "declared.final"
 
     val applyView: HtmlFormat.Appendable =
-      view.apply("TVN", "27 August 2020", None, Nil, Nil, prefix)(fakeRequest, messages)
+      view.apply("TVN", "27 August 2020", None, Nil, Nil, prefix)(using fakeRequest, messages)
 
     "have content" in {
       val doc = asDocument(applyView)

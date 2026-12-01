@@ -26,7 +26,7 @@ class FakeUTRRetrievalAction(utr: String) extends UTRRetrievalAction {
   override def refine[A](request: DataRequest[A]): Future[Either[Result, DataRequestWithUTR[A]]] =
     Future.successful(Right(DataRequestWithUTR(request.request, request.userAnswers, request.user, utr)))
 
-  implicit override protected val executionContext: ExecutionContext =
+  override protected given executionContext: ExecutionContext =
     scala.concurrent.ExecutionContext.Implicits.global
 
 }

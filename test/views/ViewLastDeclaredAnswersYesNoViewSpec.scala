@@ -32,8 +32,8 @@ class ViewLastDeclaredAnswersYesNoViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[ViewLastDeclaredAnswersYesNoView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, utr)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, utr)(using fakeRequest, messages)
 
     "Have a dynamic utr in the subheading" in {
       val doc = asDocument(applyView(form))

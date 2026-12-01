@@ -17,17 +17,17 @@
 package controllers.print
 
 import java.time.{LocalDate, LocalDateTime}
-
 import base.{FakeData, SpecBase}
 import connectors.EstatesConnector
-import models.PersonalRepresentativeType
+import models.{GetEstate, PersonalRepresentativeType}
 import models.http.{Processed, SorryThereHasBeenAProblem}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import pages.{SubmissionDatePage, TVNPage}
+import play.api.i18n.Messages
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import printers.PrintHelper
 import views.html.print.DeclaredAnswersView
 
@@ -38,10 +38,10 @@ class DeclaredAnswersControllerSpec extends SpecBase {
   lazy val mockEstatesConnector: EstatesConnector = mock[EstatesConnector]
   lazy val mockPrintHelper: PrintHelper           = mock[PrintHelper]
 
-  when(mockPrintHelper.personalRepresentative(any())(any())).thenReturn(Nil)
-  when(mockPrintHelper.estateName(any())(any())).thenReturn(Nil)
-  when(mockPrintHelper.administrationPeriod(any())(any())).thenReturn(Nil)
-  when(mockPrintHelper.deceasedPerson(any())(any())).thenReturn(Nil)
+  when(mockPrintHelper.personalRepresentative(any[GetEstate])(using any[Messages])).thenReturn(Nil)
+  when(mockPrintHelper.estateName(any[GetEstate])(using any[Messages])).thenReturn(Nil)
+  when(mockPrintHelper.administrationPeriod(any[GetEstate])(using any[Messages])).thenReturn(Nil)
+  when(mockPrintHelper.deceasedPerson(any[GetEstate])(using any[Messages])).thenReturn(Nil)
 
   "DeclaredController" when {
 
@@ -72,7 +72,7 @@ class DeclaredAnswersControllerSpec extends SpecBase {
           )
           .build()
 
-        when(mockEstatesConnector.getTransformedEstate(any())(any(), any()))
+        when(mockEstatesConnector.getTransformedEstate(any())(using any(), any()))
           .thenReturn(Future.successful(Processed(data, "formBundleNo")))
 
         val request = FakeRequest(GET, controllers.print.routes.DeclaredAnswersController.onPageLoad().url)
@@ -81,10 +81,11 @@ class DeclaredAnswersControllerSpec extends SpecBase {
 
         val view = application.injector.instanceOf[DeclaredAnswersView]
 
-        status(result) mustEqual OK
+        status(result).mustEqual(OK)
 
-        contentAsString(result) mustEqual
-          view("tvn", "5 October 2010", None, Nil, Nil, "declared")(request, messages).toString
+        contentAsString(result).mustEqual(
+          view("tvn", "5 October 2010", None, Nil, Nil, "declared")(using request, messages).toString
+        )
 
         application.stop()
       }
@@ -110,7 +111,7 @@ class DeclaredAnswersControllerSpec extends SpecBase {
           )
           .build()
 
-        when(mockEstatesConnector.getTransformedEstate(any())(any(), any()))
+        when(mockEstatesConnector.getTransformedEstate(any())(using any(), any()))
           .thenReturn(Future.successful(Processed(data, "formBundleNo")))
 
         val request = FakeRequest(GET, controllers.print.routes.DeclaredAnswersController.onPageLoad().url)
@@ -119,10 +120,11 @@ class DeclaredAnswersControllerSpec extends SpecBase {
 
         val view = application.injector.instanceOf[DeclaredAnswersView]
 
-        status(result) mustEqual OK
+        status(result).mustEqual(OK)
 
-        contentAsString(result) mustEqual
-          view("tvn", "5 October 2010", None, Nil, Nil, "declared.final")(request, messages).toString
+        contentAsString(result).mustEqual(
+          view("tvn", "5 October 2010", None, Nil, Nil, "declared.final")(using request, messages).toString
+        )
 
         application.stop()
       }
@@ -139,14 +141,14 @@ class DeclaredAnswersControllerSpec extends SpecBase {
           )
           .build()
 
-        when(mockEstatesConnector.getTransformedEstate(any())(any(), any()))
+        when(mockEstatesConnector.getTransformedEstate(any())(using any(), any()))
           .thenReturn(Future.successful(SorryThereHasBeenAProblem))
 
         val request = FakeRequest(GET, controllers.print.routes.DeclaredAnswersController.onPageLoad().url)
 
         val result = route(application, request).value
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustBe controllers.routes.EstateStatusController.problemWithService().url
 

@@ -28,10 +28,10 @@ class PrintHelper @Inject() (
   deceasedPersonPrinter: DeceasedPersonPrinter
 ) {
 
-  def estateName(getEstate: GetEstate)(implicit messages: Messages): Seq[AnswerSection] =
+  def estateName(getEstate: GetEstate)(using messages: Messages): Seq[AnswerSection] =
     estateNamePrinter.name(getEstate.correspondence).toList
 
-  def personalRepresentative(getEstate: GetEstate)(implicit messages: Messages): Seq[AnswerSection] = {
+  def personalRepresentative(getEstate: GetEstate)(using messages: Messages): Seq[AnswerSection] = {
 
     val individual = getEstate.estate.entities.personalRepresentative.estatePerRepInd
     val business   = getEstate.estate.entities.personalRepresentative.estatePerRepOrg
@@ -44,10 +44,10 @@ class PrintHelper @Inject() (
     ).flatten
   }
 
-  def administrationPeriod(getEstate: GetEstate)(implicit messages: Messages): Seq[AnswerSection] =
+  def administrationPeriod(getEstate: GetEstate)(using messages: Messages): Seq[AnswerSection] =
     administrationPeriodPrinter.period(getEstate.trustEndDate).toList
 
-  def deceasedPerson(getEstate: GetEstate)(implicit messages: Messages): Seq[AnswerSection] =
+  def deceasedPerson(getEstate: GetEstate)(using messages: Messages): Seq[AnswerSection] =
     deceasedPersonPrinter.deceasedPerson(getEstate.estate.entities.deceased).toList
 
 }

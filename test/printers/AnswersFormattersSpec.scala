@@ -42,12 +42,12 @@ class AnswersFormattersSpec extends SpecBase {
       "in English mode" must {
         "format date in English" when {
           "recent date" in {
-            val result: Html = answersFormatters.date(recentDate)(messages("en"))
+            val result: Html = answersFormatters.date(recentDate)(using messages("en"))
             result mustBe Html("25 January 2015")
           }
 
           "old date" in {
-            val result: Html = answersFormatters.date(oldDate)(messages("en"))
+            val result: Html = answersFormatters.date(oldDate)(using messages("en"))
             result mustBe Html("1 December 1840")
           }
         }
@@ -56,12 +56,12 @@ class AnswersFormattersSpec extends SpecBase {
       "in Welsh mode" must {
         "format date in Welsh" when {
           "recent date" in {
-            val result: Html = answersFormatters.date(recentDate)(messages("cy"))
+            val result: Html = answersFormatters.date(recentDate)(using messages("cy"))
             result mustBe Html("25 Ionawr 2015")
           }
 
           "old date" in {
-            val result: Html = answersFormatters.date(oldDate)(messages("cy"))
+            val result: Html = answersFormatters.date(oldDate)(using messages("cy"))
             result mustBe Html("1 Rhagfyr 1840")
           }
         }

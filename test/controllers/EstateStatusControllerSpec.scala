@@ -18,7 +18,7 @@ package controllers
 
 import base.SpecBase
 import connectors.{EstatesConnector, EstatesStoreConnector}
-import models.http._
+import models.http.*
 import models.requests.{AgentUser, OrganisationUser}
 import models.{EstateLock, GetEstate, UserAnswers}
 import org.mockito.ArgumentMatchers.any
@@ -31,9 +31,9 @@ import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.libs.json.{JsPath, JsValue, Json}
 import play.api.mvc.{AnyContentAsEmpty, Result}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolments}
-import views.html._
+import views.html.*
 
 import scala.concurrent.Future
 import scala.io.Source
@@ -106,10 +106,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: ClosedView = application.injector.instanceOf[ClosedView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(fakeUtr, isAgent = true)(request, messages).toString
+          contentAsString(result).mustEqual(view(fakeUtr, isAgent = true)(using request, messages).toString)
 
           application.stop()
         }
@@ -121,10 +120,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: ClosedView = application.injector.instanceOf[ClosedView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(fakeUtr, isAgent = false)(request, messages).toString
+          contentAsString(result).mustEqual(view(fakeUtr, isAgent = false)(using request, messages).toString)
 
           application.stop()
         }
@@ -139,10 +137,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: InProcessingView = application.injector.instanceOf[InProcessingView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(fakeUtr, isAgent = true)(request, messages).toString
+          contentAsString(result).mustEqual(view(fakeUtr, isAgent = true)(using request, messages).toString)
 
           application.stop()
         }
@@ -154,10 +151,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: InProcessingView = application.injector.instanceOf[InProcessingView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(fakeUtr, isAgent = false)(request, messages).toString
+          contentAsString(result).mustEqual(view(fakeUtr, isAgent = false)(using request, messages).toString)
 
           application.stop()
         }
@@ -170,10 +166,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         val view: LockedView = application.injector.instanceOf[LockedView]
 
-        status(result) mustEqual OK
+        status(result).mustEqual(OK)
 
-        contentAsString(result) mustEqual
-          view(fakeUtr)(request, messages).toString
+        contentAsString(result).mustEqual(view(fakeUtr)(using request, messages).toString)
 
         application.stop()
       }
@@ -187,10 +182,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: UtrDoesNotMatchRecordsView = application.injector.instanceOf[UtrDoesNotMatchRecordsView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(isAgent = true)(request, messages).toString
+          contentAsString(result).mustEqual(view(isAgent = true)(using request, messages).toString)
 
           application.stop()
         }
@@ -202,10 +196,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: UtrDoesNotMatchRecordsView = application.injector.instanceOf[UtrDoesNotMatchRecordsView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(isAgent = false)(request, messages).toString
+          contentAsString(result).mustEqual(view(isAgent = false)(using request, messages).toString)
 
           application.stop()
         }
@@ -220,10 +213,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: ProblemWithServiceView = application.injector.instanceOf[ProblemWithServiceView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(isAgent = true)(request, messages).toString
+          contentAsString(result).mustEqual(view(isAgent = true)(using request, messages).toString)
 
           application.stop()
         }
@@ -235,10 +227,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           val view: ProblemWithServiceView = application.injector.instanceOf[ProblemWithServiceView]
 
-          status(result) mustEqual OK
+          status(result).mustEqual(OK)
 
-          contentAsString(result) mustEqual
-            view(isAgent = false)(request, messages).toString
+          contentAsString(result).mustEqual(view(isAgent = false)(using request, messages).toString)
 
           application.stop()
         }
@@ -251,10 +242,9 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         val view: AccountNotLinkedView = application.injector.instanceOf[AccountNotLinkedView]
 
-        status(result) mustEqual OK
+        status(result).mustEqual(OK)
 
-        contentAsString(result) mustEqual
-          view(fakeUtr)(request, messages).toString
+        contentAsString(result).mustEqual(view(fakeUtr)(using request, messages).toString)
 
         application.stop()
       }
@@ -269,12 +259,12 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
         override def request: FakeRequest[AnyContentAsEmpty.type] =
           FakeRequest(GET, routes.EstateStatusController.checkStatus().url)
 
-        when(fakeConnector.getEstate(any[String])(any(), any())).thenReturn(Future.successful(Closed))
+        when(fakeConnector.getEstate(any[String])(using any(), any())).thenReturn(Future.successful(Closed))
 
-        when(fakeEstateStoreConnector.get(any[String])(any(), any()))
+        when(fakeEstateStoreConnector.get(any[String])(using any(), any()))
           .thenReturn(Future.successful(Some(EstateLock(utr, managedByAgent = false, estateLocked = false))))
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual "/maintain-an-estate/status/closed"
 
@@ -286,12 +276,12 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
         override def request: FakeRequest[AnyContentAsEmpty.type] =
           FakeRequest(GET, routes.EstateStatusController.checkStatus().url)
 
-        when(fakeConnector.getEstate(any[String])(any(), any())).thenReturn(Future.successful(Processing))
+        when(fakeConnector.getEstate(any[String])(using any(), any())).thenReturn(Future.successful(Processing))
 
-        when(fakeEstateStoreConnector.get(any[String])(any(), any()))
+        when(fakeEstateStoreConnector.get(any[String])(using any(), any()))
           .thenReturn(Future.successful(Some(EstateLock(utr, managedByAgent = false, estateLocked = false))))
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual "/maintain-an-estate/status/processing"
 
@@ -303,10 +293,10 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
         override def request: FakeRequest[AnyContentAsEmpty.type] =
           FakeRequest(GET, routes.EstateStatusController.checkStatus().url)
 
-        when(fakeEstateStoreConnector.get(any[String])(any(), any()))
+        when(fakeEstateStoreConnector.get(any[String])(using any(), any()))
           .thenReturn(Future.successful(Some(EstateLock(utr, managedByAgent = false, estateLocked = true))))
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual "/maintain-an-estate/status/locked"
 
@@ -318,12 +308,12 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
         override def request: FakeRequest[AnyContentAsEmpty.type] =
           FakeRequest(GET, routes.EstateStatusController.checkStatus().url)
 
-        when(fakeConnector.getEstate(any[String])(any(), any())).thenReturn(Future.successful(UtrNotFound))
+        when(fakeConnector.getEstate(any[String])(using any(), any())).thenReturn(Future.successful(UtrNotFound))
 
-        when(fakeEstateStoreConnector.get(any[String])(any(), any()))
+        when(fakeEstateStoreConnector.get(any[String])(using any(), any()))
           .thenReturn(Future.successful(Some(EstateLock(utr, managedByAgent = false, estateLocked = false))))
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual "/maintain-an-estate/status/not-found"
 
@@ -335,13 +325,13 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
         override def request: FakeRequest[AnyContentAsEmpty.type] =
           FakeRequest(GET, routes.EstateStatusController.checkStatus().url)
 
-        when(fakeConnector.getEstate(any[String])(any(), any()))
+        when(fakeConnector.getEstate(any[String])(using any(), any()))
           .thenReturn(Future.successful(EstatesServiceUnavailable))
 
-        when(fakeEstateStoreConnector.get(any[String])(any(), any()))
+        when(fakeEstateStoreConnector.get(any[String])(using any(), any()))
           .thenReturn(Future.successful(Some(EstateLock(utr, managedByAgent = false, estateLocked = false))))
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual "/maintain-an-estate/status/sorry-there-has-been-a-problem"
 
@@ -370,12 +360,13 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
           )
           .build()
 
-        when(fakeConnector.getEstate(any[String])(any(), any())).thenReturn(Future.successful(Processed(estate, "1")))
+        when(fakeConnector.getEstate(any[String])(using any(), any()))
+          .thenReturn(Future.successful(Processed(estate, "1")))
 
-        when(fakeEstateStoreConnector.get(any[String])(any(), any()))
+        when(fakeEstateStoreConnector.get(any[String])(using any(), any()))
           .thenReturn(Future.successful(Some(EstateLock(utr, managedByAgent = false, estateLocked = false))))
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual controllers.routes.ViewLastDeclaredAnswersYesNoController
           .checkForUTR()
@@ -392,7 +383,7 @@ class EstateStatusControllerSpec extends SpecBase with BeforeAndAfterEach {
       override def request: FakeRequest[AnyContentAsEmpty.type] =
         FakeRequest(GET, routes.EstateStatusController.checkStatus().url)
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.UTRController.onPageLoad().url
 

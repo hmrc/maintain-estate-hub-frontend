@@ -25,7 +25,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import pages.closure.HasAdministrationPeriodEndedYesNoPage
 import pages.{UTRPage, WhatIsNextPage}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.closure.AdministrationPeriodEndDateNeededView
 
 class AdministrationPeriodEndDateNeededControllerSpec extends SpecBase with MockitoSugar {
@@ -49,10 +49,9 @@ class AdministrationPeriodEndDateNeededControllerSpec extends SpecBase with Mock
 
       val view = application.injector.instanceOf[AdministrationPeriodEndDateNeededView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view()(request, messages).toString
+      contentAsString(result).mustEqual(view()(using request, messages).toString)
 
       application.stop()
     }
@@ -73,7 +72,7 @@ class AdministrationPeriodEndDateNeededControllerSpec extends SpecBase with Mock
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.WhatIsNextController.onPageLoad().url
 

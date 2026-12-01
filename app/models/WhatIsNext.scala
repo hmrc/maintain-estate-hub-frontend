@@ -38,7 +38,7 @@ object WhatIsNext extends Enumerable.Implicits {
     (RadioOption("declarationWhatNext", value.toString), s"declarationWhatNext.${value.toString}.hint")
   }
 
-  implicit val enumerable: Enumerable[WhatIsNext] =
-    Enumerable(values.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[WhatIsNext] =
+    Enumerable(values.map(v => v.toString -> v)*)
 
 }

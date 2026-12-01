@@ -37,7 +37,7 @@ class ViewLastDeclaredAnswersYesNoController @Inject() (
   yesNoFormProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: ViewLastDeclaredAnswersYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[Boolean] = yesNoFormProvider.withPrefix("viewLastDeclaredYesNo")
@@ -55,7 +55,7 @@ class ViewLastDeclaredAnswersYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, request.utr))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, request.utr))),
         value =>
           for {
             updatedAnswers <- Future.fromTry(

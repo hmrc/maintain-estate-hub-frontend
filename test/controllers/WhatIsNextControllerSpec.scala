@@ -30,7 +30,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsFormUrlEncoded, Call}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HttpResponse
 import views.html.WhatIsNextView
 
@@ -47,7 +47,8 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
 
   val mockAppConfig: FrontendAppConfig = mock[FrontendAppConfig]
 
-  when(fakeConnector.clearTransformations(any())(any(), any())).thenReturn(Future.successful(HttpResponse(OK, "")))
+  when(fakeConnector.clearTransformations(any())(using any(), any()))
+    .thenReturn(Future.successful(HttpResponse(OK, "")))
 
   "WhatIsNext Controller" must {
 
@@ -63,10 +64,9 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
 
       val view = application.injector.instanceOf[WhatIsNextView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+      contentAsString(result).mustEqual(view(form)(using request, messages).toString)
 
       application.stop()
     }
@@ -89,10 +89,9 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form.fill(WhatIsNext.MakeChanges))(request, messages).toString
+      contentAsString(result).mustEqual(view(form.fill(WhatIsNext.MakeChanges))(using request, messages).toString)
 
       application.stop()
     }
@@ -105,7 +104,7 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustBe routes.SessionExpiredController.onPageLoad().url
 
@@ -125,12 +124,12 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
         .overrides(bind[EstatesConnector].toInstance(fakeConnector))
         .build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(("value", "declare"))
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustBe frontendAppConfig.addNewPersonalRepUrl(utr)
 
@@ -150,12 +149,12 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
         .overrides(bind[EstatesConnector].toInstance(fakeConnector))
         .build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(("value", "make-changes"))
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustBe frontendAppConfig.amendExistingPersonalRepUrl(utr)
 
@@ -175,12 +174,12 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
         .overrides(bind[EstatesConnector].toInstance(fakeConnector))
         .build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(("value", "close-estate"))
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustBe controllers.closure.routes.HasAdministrationPeriodEndedYesNoController
         .onPageLoad()
@@ -192,7 +191,8 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
     "clear transformations if user changes selection" in {
 
       reset(fakeConnector)
-      when(fakeConnector.clearTransformations(any())(any(), any())).thenReturn(Future.successful(HttpResponse(OK, "")))
+      when(fakeConnector.clearTransformations(any())(using any(), any()))
+        .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val utr = "0987654321"
 
@@ -210,14 +210,14 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
         )
         .build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(("value", WhatIsNext.MakeChanges.toString))
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
-      verify(fakeConnector, times(1)).clearTransformations(any())(any(), any())
+      verify(fakeConnector, times(1)).clearTransformations(any())(using any(), any())
 
       application.stop()
     }
@@ -225,7 +225,8 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
     "clear transformations if no previous selection" in {
 
       reset(fakeConnector)
-      when(fakeConnector.clearTransformations(any())(any(), any())).thenReturn(Future.successful(HttpResponse(OK, "")))
+      when(fakeConnector.clearTransformations(any())(using any(), any()))
+        .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val utr = "0987654321"
 
@@ -240,14 +241,14 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
         )
         .build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(("value", WhatIsNext.MakeChanges.toString))
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
-      verify(fakeConnector, times(1)).clearTransformations(any())(any(), any())
+      verify(fakeConnector, times(1)).clearTransformations(any())(using any(), any())
 
       application.stop()
     }
@@ -255,7 +256,8 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
     "not clear transformations if user makes same selection" in {
 
       reset(fakeConnector)
-      when(fakeConnector.clearTransformations(any())(any(), any())).thenReturn(Future.successful(HttpResponse(OK, "")))
+      when(fakeConnector.clearTransformations(any())(using any(), any()))
+        .thenReturn(Future.successful(HttpResponse(OK, "")))
 
       val utr = "0987654321"
 
@@ -273,14 +275,14 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
         )
         .build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(("value", WhatIsNext.CloseEstate.toString))
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
-      verify(fakeConnector, times(0)).clearTransformations(any())(any(), any())
+      verify(fakeConnector, times(0)).clearTransformations(any())(using any(), any())
 
       application.stop()
     }
@@ -301,10 +303,9 @@ class WhatIsNextControllerSpec extends SpecBase with MockitoSugar {
 
       val result = route(application, request).value
 
-      status(result) mustEqual BAD_REQUEST
+      status(result).mustEqual(BAD_REQUEST)
 
-      contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm)(using request, messages).toString)
 
       application.stop()
     }

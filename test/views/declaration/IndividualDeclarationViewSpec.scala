@@ -35,8 +35,8 @@ class IndividualDeclarationViewSpec extends QuestionViewBehaviours[IndividualDec
 
       val view = viewFor[IndividualDeclarationView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, declarationEmailEnabled = true)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, declarationEmailEnabled = true)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix, "paragraph1", "paragraph2")
 
@@ -62,8 +62,8 @@ class IndividualDeclarationViewSpec extends QuestionViewBehaviours[IndividualDec
 
       val view = viewFor[IndividualDeclarationView](Some(emptyUserAnswers))
 
-      def applyView(form: Form[_]): HtmlFormat.Appendable =
-        view.apply(form, declarationEmailEnabled = false)(fakeRequest, messages)
+      def applyView(form: Form[?]): HtmlFormat.Appendable =
+        view.apply(form, declarationEmailEnabled = false)(using fakeRequest, messages)
 
       behave like normalPage(applyView(form), messageKeyPrefix)
 

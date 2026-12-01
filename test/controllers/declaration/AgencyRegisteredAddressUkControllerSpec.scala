@@ -21,7 +21,7 @@ import forms.declaration.UKAddressFormProvider
 import models.declaration.UKAddress
 import pages.declaration.AgencyRegisteredAddressUkPage
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.declaration.AgencyRegisteredAddressUkView
 
 class AgencyRegisteredAddressUkControllerSpec extends SpecBase {
@@ -44,10 +44,9 @@ class AgencyRegisteredAddressUkControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+      contentAsString(result).mustEqual(view(form)(using request, messages).toString)
 
       application.stop()
     }
@@ -67,13 +66,14 @@ class AgencyRegisteredAddressUkControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form.fill(UKAddress("line 1", "line 2", Some("line 3"), Some("line 4"), "line 5")))(
+      contentAsString(result).mustEqual(
+        view(form.fill(UKAddress("line 1", "line 2", Some("line 3"), Some("line 4"), "line 5")))(using
           request,
           messages
         ).toString
+      )
 
       application.stop()
     }
@@ -89,7 +89,7 @@ class AgencyRegisteredAddressUkControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual routes.AgentDeclarationController.onPageLoad().url
 
@@ -112,8 +112,7 @@ class AgencyRegisteredAddressUkControllerSpec extends SpecBase {
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm)(using request, messages).toString)
 
       application.stop()
     }

@@ -18,7 +18,7 @@ package models
 
 import java.time.LocalDate
 
-import play.api.libs.json._
+import play.api.libs.json.*
 
 case class GetEstate(
   matchData: MatchData,
@@ -32,29 +32,29 @@ case class GetEstate(
 }
 
 object GetEstate {
-  implicit val formats: Format[GetEstate] = Json.format[GetEstate]
+  given formats: Format[GetEstate] = Json.format[GetEstate]
 }
 
 case class MatchData(utr: String)
 
 object MatchData {
-  implicit val matchDataFormat: Format[MatchData] = Json.format[MatchData]
+  given matchDataFormat: Format[MatchData] = Json.format[MatchData]
 }
 
 case class Correspondence(abroadIndicator: Boolean, name: String, address: AddressType, phoneNumber: String)
 
 object Correspondence {
-  implicit val correspondenceFormat: Format[Correspondence] = Json.format[Correspondence]
+  given correspondenceFormat: Format[Correspondence] = Json.format[Correspondence]
 }
 
 case class Declaration(name: NameType, address: AddressType)
 
 object Declaration {
-  implicit val declarationFormat: Format[Declaration] = Json.format[Declaration]
+  given declarationFormat: Format[Declaration] = Json.format[Declaration]
 }
 
 case class Estate(entities: EntitiesType, administrationEndDate: Option[LocalDate], periodTaxDues: String)
 
 object Estate {
-  implicit val estateFormat: Format[Estate] = Json.format[Estate]
+  given estateFormat: Format[Estate] = Json.format[Estate]
 }

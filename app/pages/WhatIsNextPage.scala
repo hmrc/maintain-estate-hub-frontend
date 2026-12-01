@@ -16,7 +16,7 @@
 
 package pages
 
-import models.WhatIsNext._
+import models.WhatIsNext.*
 import models.{UserAnswers, WhatIsNext}
 import play.api.libs.json.JsPath
 

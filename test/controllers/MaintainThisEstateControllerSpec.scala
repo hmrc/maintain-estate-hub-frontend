@@ -19,7 +19,7 @@ package controllers
 import base.SpecBase
 import pages.UTRPage
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.MaintainThisEstateView
 
 class MaintainThisEstateControllerSpec extends SpecBase {
@@ -40,10 +40,11 @@ class MaintainThisEstateControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[MaintainThisEstateView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(utr, frontendAppConfig.verifyIdentityForAnEstateUrl(utr))(request, messages).toString
+      contentAsString(result).mustEqual(
+        view(utr, frontendAppConfig.verifyIdentityForAnEstateUrl(utr))(using request, messages).toString
+      )
 
       application.stop()
     }
@@ -62,10 +63,11 @@ class MaintainThisEstateControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[MaintainThisEstateView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(utr, routes.SessionExpiredController.onPageLoad().url)(request, messages).toString
+      contentAsString(result).mustEqual(
+        view(utr, routes.SessionExpiredController.onPageLoad().url)(using request, messages).toString
+      )
 
       application.stop()
     }
@@ -78,7 +80,7 @@ class MaintainThisEstateControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
       redirectLocation(result).value mustBe routes.SessionExpiredController.onPageLoad().url
 
       application.stop()

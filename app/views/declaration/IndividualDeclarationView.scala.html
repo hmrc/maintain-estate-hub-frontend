@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.declaration.routes._
+@import controllers.declaration.routes.*
 @import config.FrontendAppConfig
 @import views.html.components.{Heading, InputText, SubmitButton, ErrorSummary, InsetText}
 
@@ -29,7 +29,7 @@
         insetText: InsetText
 )
 
-@(form: Form[_], declarationEmailEnabled: Boolean)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], declarationEmailEnabled: Boolean)(using   request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("declaration.title")}",

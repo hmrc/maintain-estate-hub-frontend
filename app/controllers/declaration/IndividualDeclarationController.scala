@@ -20,7 +20,7 @@ import java.time.LocalDateTime
 
 import com.google.inject.{Inject, Singleton}
 import config.FrontendAppConfig
-import controllers.actions._
+import controllers.actions.*
 import forms.declaration.IndividualDeclarationFormProvider
 import models.declaration.{IndividualDeclaration, TVN}
 import pages.{IndividualDeclarationPage, SubmissionDatePage, TVNPage}
@@ -45,7 +45,7 @@ class IndividualDeclarationController @Inject() (
   agentView: AgentDeclarationView,
   service: DeclarationService,
   appConfig: FrontendAppConfig
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[IndividualDeclaration] = formProvider()
@@ -63,7 +63,7 @@ class IndividualDeclarationController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(individualView(formWithErrors, appConfig.declarationEmailEnabled))),
         declaration =>
           service.declare(request.utr, declaration) flatMap {

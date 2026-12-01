@@ -15,7 +15,7 @@
  *@
 
 @import config.FrontendAppConfig
-@import controllers.closure.routes._
+@import controllers.closure.routes.*
 @import views.html.components.{SubmitButton, Heading, Link}
 
 @this(
@@ -27,7 +27,7 @@
     submitButton: SubmitButton
 )
 
-@()(implicit request: RequestHeader, messages: Messages)
+@()(using  request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("closure.administrationPeriodEndDateNeeded.title"),

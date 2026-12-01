@@ -24,7 +24,7 @@ import pages.UTRPage
 import pages.closure.ChangePersonalRepDetailsYesNoPage
 import play.api.data.Form
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolments}
 import views.html.closure.ChangePersonalRepDetailsYesNoView
 
@@ -50,10 +50,9 @@ class ChangePersonalRepDetailsYesNoControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[ChangePersonalRepDetailsYesNoView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+      contentAsString(result).mustEqual(view(form)(using request, messages).toString)
 
       application.stop()
     }
@@ -70,10 +69,9 @@ class ChangePersonalRepDetailsYesNoControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form.fill(validAnswer))(request, messages).toString
+      contentAsString(result).mustEqual(view(form.fill(validAnswer))(using request, messages).toString)
 
       application.stop()
     }
@@ -87,7 +85,7 @@ class ChangePersonalRepDetailsYesNoControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual frontendAppConfig.amendExistingPersonalRepUrl(utr)
 
@@ -109,7 +107,7 @@ class ChangePersonalRepDetailsYesNoControllerSpec extends SpecBase {
 
         val result = route(application, request).value
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual controllers.declaration.routes.AgencyRegisteredAddressUkYesNoController
           .onPageLoad()
@@ -131,7 +129,7 @@ class ChangePersonalRepDetailsYesNoControllerSpec extends SpecBase {
 
         val result = route(application, request).value
 
-        status(result) mustEqual SEE_OTHER
+        status(result).mustEqual(SEE_OTHER)
 
         redirectLocation(result).value mustEqual controllers.declaration.routes.IndividualDeclarationController
           .onPageLoad()
@@ -156,8 +154,7 @@ class ChangePersonalRepDetailsYesNoControllerSpec extends SpecBase {
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm)(using request, messages).toString)
 
       application.stop()
     }
@@ -171,7 +168,7 @@ class ChangePersonalRepDetailsYesNoControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
 
