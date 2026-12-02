@@ -30,7 +30,7 @@ import utils.Session
 import scala.concurrent.{ExecutionContext, Future}
 
 class UTRAuthenticationActionImpl @Inject() (val parser: BodyParsers.Default, service: EstateAuthenticationService)(
-  implicit override val executionContext: ExecutionContext
+  using val executionContext: ExecutionContext
 ) extends UTRAuthenticationAction with Logging {
 
   override def refine[A](request: DataRequest[A]): Future[Either[Result, DataRequestWithUTR[A]]] = {

@@ -30,7 +30,7 @@ object EstateLock extends Logging {
 
   given formats: OFormat[EstateLock] = Json.format[EstateLock]
 
-  implicit def httpReads(utr: String)(using hc: HeaderCarrier): HttpReads[Option[EstateLock]] =
+  given httpReads(using utr: String)(using hc: HeaderCarrier): HttpReads[Option[EstateLock]] =
     (method: String, url: String, response: HttpResponse) => {
       logger.info(
         s"[Session ID: ${Session.id(hc)}] response status received from estates store api: ${response.status}"

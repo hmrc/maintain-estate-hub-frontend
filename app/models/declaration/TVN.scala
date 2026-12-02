@@ -33,7 +33,7 @@ object TVN {
 
 object VariationResponse extends Logging {
 
-  implicit def httpReads(using hc: HeaderCarrier): HttpReads[VariationResponse] =
+  given httpReads(using hc: HeaderCarrier): HttpReads[VariationResponse] =
     (method: String, url: String, response: HttpResponse) => {
       logger.info(s"[Session ID: ${Session.id(hc)}] response status received from estates api: ${response.status}")
 

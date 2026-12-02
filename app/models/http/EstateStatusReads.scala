@@ -37,7 +37,7 @@ case object ServerError extends EstateResponse
 
 object EstateStatusReads extends Logging {
 
-  implicit object StatusReads extends Reads[EstateStatus] {
+  given StatusReads: Reads[EstateStatus] with {
 
     override def reads(json: JsValue): JsResult[EstateStatus] =
       json("responseHeader")("status") match {
@@ -61,7 +61,7 @@ object EstateStatusReads extends Logging {
 
   }
 
-  implicit def httpReads(using hc: HeaderCarrier): HttpReads[EstateResponse] =
+  given httpReads(using hc: HeaderCarrier): HttpReads[EstateResponse] =
     (method: String, url: String, response: HttpResponse) => {
       logger.info(
         s"[Session ID: ${Session.id(hc)}] response status received from estates status api: ${response.status}"
