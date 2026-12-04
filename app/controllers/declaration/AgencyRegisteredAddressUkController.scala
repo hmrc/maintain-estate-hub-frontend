@@ -17,7 +17,7 @@
 package controllers.declaration
 
 import com.google.inject.{Inject, Singleton}
-import controllers.actions._
+import controllers.actions.*
 import forms.declaration.UKAddressFormProvider
 import models.declaration.UKAddress
 import pages.declaration.AgencyRegisteredAddressUkPage
@@ -38,7 +38,7 @@ class AgencyRegisteredAddressUkController @Inject() (
   formProvider: UKAddressFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: AgencyRegisteredAddressUkView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[UKAddress] = formProvider()
@@ -56,7 +56,7 @@ class AgencyRegisteredAddressUkController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors))),
         value =>
           for {
             updatedAnswers <- Future.fromTry(

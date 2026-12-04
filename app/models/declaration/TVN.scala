@@ -17,8 +17,8 @@
 package models.declaration
 
 import play.api.Logging
-import play.api.http.Status._
-import play.api.libs.json._
+import play.api.http.Status.*
+import play.api.libs.json.*
 import uk.gov.hmrc.http.{HeaderCarrier, HttpReads, HttpResponse}
 import utils.Session
 
@@ -28,12 +28,12 @@ final case class TVN(tvn: String) extends VariationResponse
 case object InternalServerError extends VariationResponse
 
 object TVN {
-  implicit val formats: OFormat[TVN] = Json.format[TVN]
+  given formats: OFormat[TVN] = Json.format[TVN]
 }
 
 object VariationResponse extends Logging {
 
-  implicit def httpReads(implicit hc: HeaderCarrier): HttpReads[VariationResponse] =
+  given httpReads(using hc: HeaderCarrier): HttpReads[VariationResponse] =
     (method: String, url: String, response: HttpResponse) => {
       logger.info(s"[Session ID: ${Session.id(hc)}] response status received from estates api: ${response.status}")
 

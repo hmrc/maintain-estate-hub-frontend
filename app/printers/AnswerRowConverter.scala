@@ -19,7 +19,7 @@ package printers
 import models.{AddressType, PassportType}
 import play.api.i18n.Messages
 import play.twirl.api.{Html, HtmlFormat}
-import printers.ImplicitConverters._
+import printers.ImplicitConverters.*
 import viewmodels.AnswerRow
 
 import java.time.LocalDate
@@ -27,9 +27,9 @@ import javax.inject.Inject
 
 class AnswerRowConverter @Inject() (answersFormatters: AnswersFormatters) {
 
-  def bind(messageArgs: String*)(implicit messages: Messages): Bound = new Bound(messageArgs: _*)
+  def bind(messageArgs: String*)(using messages: Messages): Bound = new Bound(messageArgs*)
 
-  class Bound(messageArgs: String*)(implicit messages: Messages) {
+  class Bound(messageArgs: String*)(using messages: Messages) {
 
     def dateQuestion(date: LocalDate, labelKey: String): Option[AnswerRow] =
       answerRow(date, labelKey, answersFormatters.date).toOption
@@ -65,7 +65,7 @@ class AnswerRowConverter @Inject() (answersFormatters: AnswersFormatters) {
 
     private def answerRow[T](answer: T, labelKey: String, format: T => Html): AnswerRow =
       AnswerRow(
-        label = messages(s"$labelKey.checkYourAnswersLabel", messageArgs: _*),
+        label = messages(s"$labelKey.checkYourAnswersLabel", messageArgs*),
         answer = format(answer)
       )
 

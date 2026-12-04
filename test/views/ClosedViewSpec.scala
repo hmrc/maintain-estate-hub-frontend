@@ -31,7 +31,7 @@ class ClosedViewSpec extends ViewBehaviours {
 
       val view = application.injector.instanceOf[ClosedView]
 
-      val applyView = view.apply(fakeUtr, isAgent = true)(fakeRequest, messages)
+      val applyView = view.apply(fakeUtr, isAgent = true)(using fakeRequest, messages)
 
       behave like pageWithBackLink(applyView)
 
@@ -55,7 +55,7 @@ class ClosedViewSpec extends ViewBehaviours {
 
       val view = application.injector.instanceOf[ClosedView]
 
-      val applyView = view.apply(fakeUtr, isAgent = false)(fakeRequest, messages)
+      val applyView = view.apply(fakeUtr, isAgent = false)(using fakeRequest, messages)
 
       behave like pageWithBackLink(applyView)
 

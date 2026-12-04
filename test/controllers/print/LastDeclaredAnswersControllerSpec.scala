@@ -18,13 +18,14 @@ package controllers.print
 
 import base.{FakeData, SpecBase}
 import connectors.EstatesConnector
-import models.PersonalRepresentativeType
+import models.{GetEstate, PersonalRepresentativeType}
 import models.http.{Processed, SorryThereHasBeenAProblem}
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
+import play.api.i18n.Messages
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import printers.PrintHelper
 import views.html.print.LastDeclaredAnswersView
 
@@ -35,9 +36,9 @@ class LastDeclaredAnswersControllerSpec extends SpecBase {
   lazy val mockEstatesConnector: EstatesConnector = mock[EstatesConnector]
   lazy val mockPrintHelper: PrintHelper           = mock[PrintHelper]
 
-  when(mockPrintHelper.personalRepresentative(any())(any())).thenReturn(Nil)
-  when(mockPrintHelper.estateName(any())(any())).thenReturn(Nil)
-  when(mockPrintHelper.deceasedPerson(any())(any())).thenReturn(Nil)
+  when(mockPrintHelper.personalRepresentative(any[GetEstate])(using any[Messages])).thenReturn(Nil)
+  when(mockPrintHelper.estateName(any[GetEstate])(using any[Messages])).thenReturn(Nil)
+  when(mockPrintHelper.deceasedPerson(any[GetEstate])(using any[Messages])).thenReturn(Nil)
 
   "LastDeclaredController" must {
 
@@ -58,7 +59,7 @@ class LastDeclaredAnswersControllerSpec extends SpecBase {
         )
         .build()
 
-      when(mockEstatesConnector.getEstate(any())(any(), any()))
+      when(mockEstatesConnector.getEstate(any())(using any(), any()))
         .thenReturn(Future.successful(Processed(data, "formBundleNo")))
 
       val request = FakeRequest(GET, controllers.print.routes.LastDeclaredAnswersController.onPageLoad().url)
@@ -67,10 +68,9 @@ class LastDeclaredAnswersControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[LastDeclaredAnswersView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(Nil, Nil)(request, messages).toString
+      contentAsString(result).mustEqual(view(Nil, Nil)(using request, messages).toString)
 
       application.stop()
     }
@@ -83,13 +83,14 @@ class LastDeclaredAnswersControllerSpec extends SpecBase {
         )
         .build()
 
-      when(mockEstatesConnector.getEstate(any())(any(), any())).thenReturn(Future.successful(SorryThereHasBeenAProblem))
+      when(mockEstatesConnector.getEstate(any())(using any(), any()))
+        .thenReturn(Future.successful(SorryThereHasBeenAProblem))
 
       val request = FakeRequest(GET, controllers.print.routes.LastDeclaredAnswersController.onPageLoad().url)
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustBe controllers.routes.EstateStatusController.problemWithService().url
 

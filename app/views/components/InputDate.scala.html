@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import utils.DateErrorFormatter._
+@import utils.DateErrorFormatter.*
 @import viewmodels.Link
 
 @this(
@@ -26,12 +26,9 @@
     legend: String,
     legendClass: String = "govuk-fieldset__legend--l",
     hint: Option[String] = None,
-    readerHint: Option[String] = None,
-    link: Option[Link] = None,
     legendAsHeading: Boolean = false,
-    extraText: Option[String] = None,
     readOnly: Boolean = false
-)(implicit messages: Messages)
+)(using  messages: Messages)
 
 @govukDateInput(DateInput(
     fieldset = Some(Fieldset(
@@ -71,5 +68,5 @@
         )
     ),
     hint = hint.map(hint => Hint(content = Text(messages(hint)))),
-    errorMessage = field.error.map(err => ErrorMessage.errorMessageWithDefaultStringsTranslated(content = Text(messages(err.message, formatArgs(err.args): _*))))
+    errorMessage = field.error.map(err => ErrorMessage.errorMessageWithDefaultStringsTranslated(content = Text(messages(err.message, formatArgs(err.args)*))))
 ))

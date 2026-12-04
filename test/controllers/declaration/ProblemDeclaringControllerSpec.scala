@@ -19,7 +19,7 @@ package controllers.declaration
 import base.SpecBase
 import pages.UTRPage
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.AffinityGroup.Organisation
 import views.html.declaration.ProblemDeclaringView
 
@@ -43,8 +43,7 @@ class ProblemDeclaringControllerSpec extends SpecBase {
 
       status(result) mustEqual INTERNAL_SERVER_ERROR
 
-      contentAsString(result) mustEqual
-        view(Organisation)(request, messages).toString
+      contentAsString(result).mustEqual(view(Organisation)(using request, messages).toString)
 
       application.stop()
     }

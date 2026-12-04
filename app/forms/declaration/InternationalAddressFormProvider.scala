@@ -17,11 +17,12 @@
 package forms.declaration
 
 import forms.Validation
-import forms.helpers.FormHelper._
+import forms.helpers.FormHelper.*
 import forms.mappings.Mappings
 import models.declaration.InternationalAddress
+import org.apache.pekko.japi.Option.some
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 
 import javax.inject.Inject
 
@@ -65,7 +66,7 @@ class InternationalAddressFormProvider @Inject() extends Mappings {
               isNotEmpty("country", "internationalAddress.error.country.required")
             )
           )
-    )(InternationalAddress.apply)(InternationalAddress.unapply)
+    )(InternationalAddress.apply)(ia => some((ia.line1, ia.line2, ia.line3, ia.country)))
   )
 
 }

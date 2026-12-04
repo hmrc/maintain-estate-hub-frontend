@@ -25,7 +25,7 @@ import org.scalatest.concurrent.ScalaFutures
 import org.scalatestplus.mockito.MockitoSugar
 import pages.{SubmissionDatePage, TVNPage}
 import play.api.mvc.Result
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.Enrolments
 
 import scala.concurrent.Future
@@ -74,7 +74,7 @@ class RequireTvnActionSpec extends SpecBase with MockitoSugar with ScalaFutures 
 
         val futureResult = action.callRefine(request)
 
-        futureResult.futureValue.value mustBe a[TvnRequest[_]]
+        futureResult.futureValue.value mustBe a[TvnRequest[?]]
       }
     }
   }

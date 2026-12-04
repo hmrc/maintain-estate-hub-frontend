@@ -25,7 +25,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import pages.{UTRPage, ViewLastDeclaredAnswersYesNoPage}
 import play.api.data.Form
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import repositories.SessionRepository
 import views.html.ViewLastDeclaredAnswersYesNoView
 
@@ -55,10 +55,9 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val view = application.injector.instanceOf[ViewLastDeclaredAnswersYesNoView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form, utr)(request, messages).toString
+      contentAsString(result).mustEqual(view(form, utr)(using request, messages).toString)
 
       application.stop()
     }
@@ -75,10 +74,9 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form.fill(true), utr)(request, messages).toString
+      contentAsString(result).mustEqual(view(form.fill(true), utr)(using request, messages).toString)
 
       application.stop()
     }
@@ -87,7 +85,7 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val mockRepository = mock[SessionRepository]
 
-      when(mockRepository.set(any())) thenReturn Future.successful(true)
+      when(mockRepository.set(any())).thenReturn(Future.successful(true))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
 
@@ -97,7 +95,7 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.print.routes.LastDeclaredAnswersController.onPageLoad().url
 
@@ -108,7 +106,7 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val mockRepository = mock[SessionRepository]
 
-      when(mockRepository.set(any())) thenReturn Future.successful(true)
+      when(mockRepository.set(any())).thenReturn(Future.successful(true))
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers)).build()
 
@@ -118,7 +116,7 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual routes.WhatIsNextController.onPageLoad().url
 
@@ -141,8 +139,7 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual
-        view(boundForm, utr)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm, utr)(using request, messages).toString)
 
       application.stop()
     }
@@ -157,7 +154,7 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
 
@@ -172,7 +169,7 @@ class ViewLastDeclaredAnswersYesNoControllerSpec extends SpecBase with MockitoSu
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
       application.stop()
     }

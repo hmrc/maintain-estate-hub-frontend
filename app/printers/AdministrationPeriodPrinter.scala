@@ -24,9 +24,9 @@ import javax.inject.Inject
 
 class AdministrationPeriodPrinter @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  import ImplicitConverters._
+  import ImplicitConverters.*
 
-  def period(closeDate: Option[LocalDate])(implicit messages: Messages): Option[AnswerSection] = {
+  def period(closeDate: Option[LocalDate])(using messages: Messages): Option[AnswerSection] = {
 
     val bound       = answerRowConverter.bind()
     val key: String = "print.administrationPeriod"

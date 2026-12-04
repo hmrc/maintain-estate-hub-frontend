@@ -28,7 +28,7 @@ class LastDeclaredAnswersViewSpec extends ViewBehaviours {
   val view: LastDeclaredAnswersView = application.injector.instanceOf[LastDeclaredAnswersView]
 
   val applyView: HtmlFormat.Appendable =
-    view.apply(Nil, Nil)(fakeRequest, messages)
+    view.apply(Nil, Nil)(using fakeRequest, messages)
 
   "Last declared view" must {
 

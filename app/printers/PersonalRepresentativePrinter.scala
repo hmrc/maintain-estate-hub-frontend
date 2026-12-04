@@ -24,9 +24,9 @@ import javax.inject.Inject
 
 class PersonalRepresentativePrinter @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  import ImplicitConverters._
+  import ImplicitConverters.*
 
-  def individual(perRepInd: Option[EstatePerRepIndType], correspondenceAddress: AddressType)(implicit
+  def individual(perRepInd: Option[EstatePerRepIndType], correspondenceAddress: AddressType)(using
     messages: Messages
   ): Option[AnswerSection] =
     perRepInd flatMap { ind =>
@@ -62,7 +62,7 @@ class PersonalRepresentativePrinter @Inject() (answerRowConverter: AnswerRowConv
       }
     }
 
-  def business(perRepOrg: Option[EstatePerRepOrgType], correspondenceAddress: AddressType)(implicit
+  def business(perRepOrg: Option[EstatePerRepOrgType], correspondenceAddress: AddressType)(using
     messages: Messages
   ): Option[AnswerSection] =
     perRepOrg.flatMap { org =>

@@ -38,19 +38,19 @@ class ConfirmationController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   confirmationView: ConfirmationView,
   estatesConnector: EstatesConnector
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private def personalRepName(
     personalRepresentative: PersonalRepresentativeType
-  )(implicit request: RequestHeader): String =
+  )(using request: RequestHeader): String =
     personalRepresentative match {
       case PersonalRepresentativeType(Some(EstatePerRepIndType(name, _, _, _, _, _, _, _)), None) =>
         name.displayName
       case PersonalRepresentativeType(None, Some(EstatePerRepOrgType(name, _, _, _, _, _, _)))    =>
         name
       case _                                                                                      =>
-        messagesApi("confirmationPage.personalRepresentative.default")(request.lang(messagesApi))
+        messagesApi("confirmationPage.personalRepresentative.default")(using request.lang(using messagesApi))
     }
 
   def onPageLoad(): Action[AnyContent] = actions.requireTvn.async { implicit request =>

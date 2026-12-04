@@ -30,7 +30,7 @@ class MaintainThisEstateViewSpec extends ViewBehaviours {
   val fakeUtr: String     = "1234567890"
   val continueUrl: String = "redirect"
 
-  val applyView: HtmlFormat.Appendable = view.apply(fakeUtr, continueUrl)(fakeRequest, messages)
+  val applyView: HtmlFormat.Appendable = view.apply(fakeUtr, continueUrl)(using fakeRequest, messages)
 
   "Maintain This Estate view" must {
 

@@ -24,10 +24,10 @@ import uk.gov.hmrc.govukfrontend.views.html.components.{RadioItem, Text}
 
 object ViewUtils {
 
-  def errorPrefix(form: Form[_])(implicit messages: Messages): String =
+  def errorPrefix(form: Form[?])(using messages: Messages): String =
     if (form.hasErrors || form.hasGlobalErrors) s"${messages("error.browser.title.prefix")} " else ""
 
-  def breadcrumbTitle(title: String)(implicit messages: Messages): String =
+  def breadcrumbTitle(title: String)(using messages: Messages): String =
     s"$title - ${messages("service.name")} - GOV.UK"
 
   def errorHref(error: FormError, radioOptions: Seq[RadioOption] = Nil): String =
@@ -50,7 +50,7 @@ object ViewUtils {
   def isDateError(error: String): Boolean =
     error.toLowerCase.contains("date") || error.toLowerCase.contains("when")
 
-  def mapRadioOptionsToRadioItemsWithHints(field: Field, inputs: Seq[(RadioOption, String)])(implicit
+  def mapRadioOptionsToRadioItemsWithHints(field: Field, inputs: Seq[(RadioOption, String)])(using
     messages: Messages
   ): Seq[RadioItem] =
     inputs.map { input =>
@@ -65,7 +65,7 @@ object ViewUtils {
       )
     }
 
-  def mapRadioOptionsToRadioItems(field: Field, inputs: Seq[RadioOption])(implicit messages: Messages): Seq[RadioItem] =
+  def mapRadioOptionsToRadioItems(field: Field, inputs: Seq[RadioOption])(using messages: Messages): Seq[RadioItem] =
     inputs.map(a =>
       RadioItem(
         id = Some(a.id),

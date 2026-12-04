@@ -24,7 +24,7 @@ import javax.inject.{Inject, Singleton}
 import models.UserAnswers
 import org.mongodb.scala.model.{FindOneAndUpdateOptions, IndexModel, IndexOptions, Indexes, Updates}
 import org.mongodb.scala.model.Filters.equal
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.mongo.MongoComponent
 import uk.gov.hmrc.mongo.play.json.PlayMongoRepository
 import org.mongodb.scala.model.ReplaceOptions
@@ -33,7 +33,7 @@ import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
-class DefaultSessionRepository @Inject() (val mongo: MongoComponent, val config: FrontendAppConfig)(implicit
+class DefaultSessionRepository @Inject() (val mongo: MongoComponent, val config: FrontendAppConfig)(using
   val ec: ExecutionContext
 ) extends PlayMongoRepository[UserAnswers](
       mongoComponent = mongo,

@@ -28,9 +28,9 @@ case class EstateLock(utr: String, managedByAgent: Boolean, estateLocked: Boolea
 
 object EstateLock extends Logging {
 
-  implicit val formats: OFormat[EstateLock] = Json.format[EstateLock]
+  given formats: OFormat[EstateLock] = Json.format[EstateLock]
 
-  implicit def httpReads(utr: String)(implicit hc: HeaderCarrier): HttpReads[Option[EstateLock]] =
+  given httpReads(using utr: String)(using hc: HeaderCarrier): HttpReads[Option[EstateLock]] =
     (method: String, url: String, response: HttpResponse) => {
       logger.info(
         s"[Session ID: ${Session.id(hc)}] response status received from estates store api: ${response.status}"

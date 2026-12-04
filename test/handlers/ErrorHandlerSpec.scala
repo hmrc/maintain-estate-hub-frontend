@@ -36,18 +36,18 @@ class ErrorHandlerSpec extends SpecBase {
           pageTitle = "pageTitle",
           heading = "heading",
           message = "message"
-        )(fakeRequest)
+        )(using fakeRequest)
       )
 
-      result.body must include("pageTitle")
-      result.body must include("message")
+      result.body.must(include("pageTitle"))
+      result.body.must(include("message"))
     }
 
     "return an internal server error template" in {
-      val result = await(errorHandler.internalServerErrorTemplate(fakeRequest))
+      val result = await(errorHandler.internalServerErrorTemplate(using fakeRequest))
 
-      val pageNotFoundTitle     = Messages("problemWithService.title")(messages)
-      val internalErrorMessage1 = Messages("problemDeclaring.p1")(messages)
+      val pageNotFoundTitle     = Messages("problemWithService.title")(using messages)
+      val internalErrorMessage1 = Messages("problemDeclaring.p1")(using messages)
 
       result.body must include(pageNotFoundTitle)
       result.body must include(internalErrorMessage1)

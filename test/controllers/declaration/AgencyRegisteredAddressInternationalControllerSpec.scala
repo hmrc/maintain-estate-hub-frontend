@@ -21,7 +21,7 @@ import forms.declaration.InternationalAddressFormProvider
 import models.declaration.InternationalAddress
 import pages.declaration.AgencyRegisteredAddressInternationalPage
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.declaration.AgencyRegisteredAddressInternationalView
 
@@ -47,10 +47,9 @@ class AgencyRegisteredAddressInternationalControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form, countryOptions)(request, messages).toString
+      contentAsString(result).mustEqual(view(form, countryOptions)(using request, messages).toString)
 
       application.stop()
     }
@@ -74,13 +73,14 @@ class AgencyRegisteredAddressInternationalControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form.fill(InternationalAddress("line 1", "line 2", Some("line 3"), "country")), countryOptions)(
+      contentAsString(result).mustEqual(
+        view(form.fill(InternationalAddress("line 1", "line 2", Some("line 3"), "country")), countryOptions)(using
           request,
           messages
         ).toString
+      )
 
       application.stop()
     }
@@ -96,9 +96,9 @@ class AgencyRegisteredAddressInternationalControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
-      redirectLocation(result).value mustEqual routes.AgentDeclarationController.onPageLoad().url
+      redirectLocation(result).value.mustEqual(routes.AgentDeclarationController.onPageLoad().url)
 
       application.stop()
     }
@@ -118,10 +118,9 @@ class AgencyRegisteredAddressInternationalControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual BAD_REQUEST
+      status(result).mustEqual(BAD_REQUEST)
 
-      contentAsString(result) mustEqual
-        view(boundForm, countryOptions)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm, countryOptions)(using request, messages).toString)
 
       application.stop()
     }

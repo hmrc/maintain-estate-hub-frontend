@@ -25,7 +25,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.{AnyContentAsFormUrlEncoded, Call}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.{DeclarationService, FakeDeclarationService, FakeFailingDeclarationService}
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolment, EnrolmentIdentifier, Enrolments}
 import views.html.declaration.AgentDeclarationView
@@ -58,10 +58,9 @@ class AgentDeclarationControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[AgentDeclarationView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form, declarationEmailEnabled = false)(request, messages).toString
+      contentAsString(result).mustEqual(view(form, declarationEmailEnabled = false)(using request, messages).toString)
 
       application.stop()
     }
@@ -91,8 +90,9 @@ class AgentDeclarationControllerSpec extends SpecBase {
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual
-        view(boundForm, declarationEmailEnabled = false)(request, messages).toString
+      contentAsString(result).mustEqual(
+        view(boundForm, declarationEmailEnabled = false)(using request, messages).toString
+      )
 
       application.stop()
     }
@@ -116,7 +116,7 @@ class AgentDeclarationControllerSpec extends SpecBase {
         bind[DeclarationService].to(new FakeDeclarationService())
       ).build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(
           ("firstName", "John"),
           ("lastName", "Smith"),
@@ -127,7 +127,7 @@ class AgentDeclarationControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
       redirectLocation(result).value mustBe controllers.confirmation.routes.ConfirmationController.onPageLoad().url
 
       application.stop()
@@ -152,7 +152,7 @@ class AgentDeclarationControllerSpec extends SpecBase {
         bind[DeclarationService].to(new FakeFailingDeclarationService())
       ).build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] = FakeRequest(POST, onSubmit.url)
         .withFormUrlEncodedBody(
           ("firstName", "John"),
           ("lastName", "Smith"),

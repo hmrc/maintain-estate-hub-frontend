@@ -17,11 +17,11 @@
 package generators
 
 import org.scalacheck.Arbitrary
-import pages._
+import pages.*
 
 trait PageGenerators {
 
-  implicit lazy val arbitraryUTRPage: Arbitrary[UTRPage.type] =
+  given arbitraryUTRPage: Arbitrary[UTRPage.type] =
     Arbitrary(UTRPage)
 
 }

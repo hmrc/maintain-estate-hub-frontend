@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import config.FrontendAppConfig
 @import views.html.components.{Heading, Link}
 
@@ -25,7 +25,7 @@
     link: Link
 )
 
-@(isAgent: Boolean)(implicit request: RequestHeader, messages: Messages)
+@(isAgent: Boolean)(using  request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("utrDoesNotMatchRecords.title"),

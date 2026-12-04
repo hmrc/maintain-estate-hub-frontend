@@ -17,7 +17,7 @@
 package controllers.declaration
 
 import com.google.inject.{Inject, Singleton}
-import controllers.actions._
+import controllers.actions.*
 import forms.declaration.InternationalAddressFormProvider
 import models.declaration.InternationalAddress
 import pages.declaration.AgencyRegisteredAddressInternationalPage
@@ -40,7 +40,7 @@ class AgencyRegisteredAddressInternationalController @Inject() (
   countryOptions: CountryOptionsNonUK,
   val controllerComponents: MessagesControllerComponents,
   view: AgencyRegisteredAddressInternationalView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[InternationalAddress] = formProvider()
@@ -58,7 +58,7 @@ class AgencyRegisteredAddressInternationalController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, countryOptions.options()))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, countryOptions.options()))),
         value =>
           for {
             updatedAnswers <- Future.fromTry(

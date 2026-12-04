@@ -34,8 +34,8 @@ class AgencyRegisteredAddressUkYesNoViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[AgencyRegisteredAddressUkYesNoView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, onSubmit)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, onSubmit)(using fakeRequest, messages)
 
     behave like normalPage(applyView(form), messageKeyPrefix)
 

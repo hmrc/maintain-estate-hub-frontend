@@ -14,13 +14,13 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components.*
 
 @this(govukInsetText : GovukInsetText)
 
-@(messageKey: String, id: String = "id")(implicit messages: Messages)
+@(messageKey: String, id: String = "id")(using   messages: Messages)
 
-@govukInsetText(InsetText(
- id = Some(s"inset-text--$id"),
+@govukInsetText(uk.gov.hmrc.govukfrontend.views.viewmodels.insettext.InsetText(
+  id = Some(s"inset-text--$id"),
  content = Text(messages(messageKey))
 ))

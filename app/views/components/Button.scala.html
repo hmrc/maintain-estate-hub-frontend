@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import uk.gov.hmrc.govukfrontend.views.html.components._
+@import uk.gov.hmrc.govukfrontend.views.html.components.*
 
 @this(govukButton : GovukButton)
 
@@ -23,9 +23,9 @@
    isStartButton: Boolean = false,
    attributes: Map[String, String] = Map.empty,
    href: Option[String] = None
-)(implicit messages: Messages)
+)(using   messages: Messages)
 
-@govukButton(Button(
+@govukButton(uk.gov.hmrc.govukfrontend.views.viewmodels.button.Button(
    isStartButton = isStartButton,
    href = href,
    content = Text(messages(messageKey)),

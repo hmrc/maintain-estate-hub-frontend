@@ -22,7 +22,7 @@
     link: Link
 )
 
-@(utr: String)(implicit request: RequestHeader, messages: Messages)
+@(utr: String)(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("locked.title")

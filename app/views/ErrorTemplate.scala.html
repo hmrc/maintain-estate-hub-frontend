@@ -19,11 +19,10 @@
 
 @this(
     mainTemplate: MainTemplate,
-    appConfig: FrontendAppConfig,
     headingComp: Heading
 )
 
-@(pageTitle: String, heading: String, message: String)(implicit request: RequestHeader, messages: Messages)
+@(pageTitle: String, heading: String, message: String)(using request: RequestHeader, messages: Messages)
 
 @contentHeader = {
     @headingComp(heading)

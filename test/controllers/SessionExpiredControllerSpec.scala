@@ -18,7 +18,7 @@ package controllers
 
 import base.SpecBase
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.SessionExpiredView
 
 class SessionExpiredControllerSpec extends SpecBase {
@@ -35,10 +35,9 @@ class SessionExpiredControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[SessionExpiredView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view()(request, messages).toString
+      contentAsString(result).mustEqual(view()(using request, messages).toString)
 
       application.stop()
     }

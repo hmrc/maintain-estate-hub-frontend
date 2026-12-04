@@ -29,7 +29,7 @@ class OldAgentNotAuthorisedViewSpec extends ViewBehaviours {
 
   private val view: OldAgentNotAuthorisedView = application.injector.instanceOf[OldAgentNotAuthorisedView]
 
-  private val applyView: HtmlFormat.Appendable = view.apply(utr = fakeUtr)(fakeRequest, messages)
+  private val applyView: HtmlFormat.Appendable = view.apply(utr = fakeUtr)(using fakeRequest, messages)
 
   "Old Agent not authorised view" when {
 

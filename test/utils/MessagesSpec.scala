@@ -25,13 +25,13 @@ import scala.util.matching.Regex
 
 class MessagesSpec extends SpecBase {
 
-  override lazy val fakeApplication: Application = new GuiceApplicationBuilder()
+  override def fakeApplication(): Application = new GuiceApplicationBuilder()
     .configure(
       Map("application.langs" -> "en,cy", "features.welsh-language-support" -> true)
     )
     .build()
 
-  implicit override lazy val messages: Messages = messagesApi.preferred(Seq(Lang("en"), Lang("cy")))
+  given Messages = messagesApi.preferred(Seq(Lang("en"), Lang("cy")))
 
   val MatchSingleQuoteOnly: Regex   = """\w+'{1}\w+""".r
   val MatchBacktickQuoteOnly: Regex = """`+""".r

@@ -20,10 +20,10 @@ import java.time.LocalDateTime
 
 import com.google.inject.{Inject, Singleton}
 import config.FrontendAppConfig
-import controllers.actions._
+import controllers.actions.*
 import forms.declaration.AgentDeclarationFormProvider
 import models.declaration.{AgentDeclaration, TVN}
-import pages._
+import pages.*
 import play.api.data.Form
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
@@ -44,7 +44,7 @@ class AgentDeclarationController @Inject() (
   view: AgentDeclarationView,
   service: DeclarationService,
   appConfig: FrontendAppConfig
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[AgentDeclaration] = formProvider()
@@ -62,7 +62,7 @@ class AgentDeclarationController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, appConfig.declarationEmailEnabled))),
         declaration =>
           service.declare(request, declaration) flatMap {

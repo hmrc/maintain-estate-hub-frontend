@@ -17,7 +17,7 @@
 package controllers.declaration
 
 import com.google.inject.{Inject, Singleton}
-import controllers.actions._
+import controllers.actions.*
 import forms.YesNoFormProvider
 import pages.declaration.AgencyRegisteredAddressUkYesNoPage
 import play.api.data.Form
@@ -37,7 +37,7 @@ class AgencyRegisteredAddressUkYesNoController @Inject() (
   yesNoFormProvider: YesNoFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: AgencyRegisteredAddressUkYesNoView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[Boolean] = yesNoFormProvider.withPrefix("agencyRegisteredAddressUkYesNo")
@@ -55,7 +55,7 @@ class AgencyRegisteredAddressUkYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(
               view(formWithErrors, controllers.declaration.routes.AgencyRegisteredAddressUkYesNoController.onSubmit())

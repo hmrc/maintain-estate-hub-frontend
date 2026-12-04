@@ -21,7 +21,7 @@ import config.FrontendAppConfig
 import connectors.EstatesConnector
 import controllers.actions.Actions
 import forms.WhatIsNextFormProvider
-import models.WhatIsNext._
+import models.WhatIsNext.*
 import models.{Enumerable, WhatIsNext}
 import pages.WhatIsNextPage
 import play.api.data.Form
@@ -44,7 +44,7 @@ class WhatIsNextController @Inject() (
   view: WhatIsNextView,
   config: FrontendAppConfig,
   connector: EstatesConnector
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Enumerable.Implicits {
 
   val form: Form[WhatIsNext] = formProvider()
@@ -75,7 +75,7 @@ class WhatIsNextController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors))),
         value =>
           for {
             _              <- clearTransforms(value)

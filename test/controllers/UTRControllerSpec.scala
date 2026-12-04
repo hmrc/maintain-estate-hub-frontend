@@ -23,7 +23,7 @@ import org.scalatestplus.mockito.MockitoSugar
 import play.api.data.Form
 import play.api.mvc.{AnyContentAsFormUrlEncoded, Call}
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolment, EnrolmentIdentifier, Enrolments}
 import views.html.UTRView
 
@@ -48,10 +48,9 @@ class UTRControllerSpec extends SpecBase with MockitoSugar {
 
       val view = application.injector.instanceOf[UTRView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+      contentAsString(result).mustEqual(view(form)(using request, messages).toString)
 
       application.stop()
     }
@@ -66,10 +65,9 @@ class UTRControllerSpec extends SpecBase with MockitoSugar {
 
       val view = application.injector.instanceOf[UTRView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+      contentAsString(result).mustEqual(view(form)(using request, messages).toString)
 
       application.stop()
     }
@@ -86,7 +84,7 @@ class UTRControllerSpec extends SpecBase with MockitoSugar {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.EstateStatusController.checkStatus().url
 
@@ -114,12 +112,12 @@ class UTRControllerSpec extends SpecBase with MockitoSugar {
           affinityGroup = AffinityGroup.Organisation
         ).build()
 
-      implicit val request: FakeRequest[AnyContentAsFormUrlEncoded] =
+      given request: FakeRequest[AnyContentAsFormUrlEncoded] =
         FakeRequest(POST, utrRoute).withFormUrlEncodedBody(("value", utr))
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
       redirectLocation(result).value mustBe controllers.routes.EstateStatusController.checkStatus().url
 
       application.stop()
@@ -141,8 +139,7 @@ class UTRControllerSpec extends SpecBase with MockitoSugar {
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm)(using request, messages).toString)
 
       application.stop()
     }

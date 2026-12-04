@@ -42,7 +42,7 @@ object Implicits {
         )
     }
 
-  implicit class UkOrNonUkAddressConverter(address: Address) {
+  extension (address: Address) {
     def convert: AddressType = convertAddress(address)
   }
 
