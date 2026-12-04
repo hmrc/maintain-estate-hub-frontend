@@ -19,7 +19,6 @@ package forms.declaration
 import forms.Validation
 import forms.helpers.FormHelper.*
 import models.declaration.AgentDeclaration
-import org.apache.pekko.japi.Option.some
 import play.api.data.Form
 import play.api.data.Forms.{mapping, optional}
 

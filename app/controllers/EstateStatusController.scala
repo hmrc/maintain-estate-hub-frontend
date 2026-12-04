@@ -97,7 +97,7 @@ class EstateStatusController @Inject() (
     }
   }
 
-  private def isAgentUser(implicit request: DataRequest[AnyContent]): Boolean =
+  private def isAgentUser(using request: DataRequest[AnyContent]): Boolean =
     request.user.affinityGroup == Agent
 
   private def tryToPlayback(utr: String)(using request: DataRequest[AnyContent]): Future[Result] = {

@@ -19,7 +19,6 @@ package controllers.declaration
 import base.SpecBase
 import forms.YesNoFormProvider
 import navigation.{FakeNavigator, Navigator}
-import pages.declaration.AgencyRegisteredAddressUkYesNoPage
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
