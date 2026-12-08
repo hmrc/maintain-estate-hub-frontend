@@ -42,7 +42,6 @@ class IndividualDeclarationController @Inject() (
   formProvider: IndividualDeclarationFormProvider,
   val controllerComponents: MessagesControllerComponents,
   individualView: IndividualDeclarationView,
-  agentView: AgentDeclarationView,
   service: DeclarationService,
   appConfig: FrontendAppConfig
 )(using ec: ExecutionContext)

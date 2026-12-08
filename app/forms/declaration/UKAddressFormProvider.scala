@@ -22,7 +22,7 @@ import forms.mappings.Mappings
 import models.declaration.UKAddress
 import org.apache.pekko.japi.Option.some
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
 
 import javax.inject.Inject
 
