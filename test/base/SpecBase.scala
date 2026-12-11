@@ -17,13 +17,13 @@
 package base
 
 import config.FrontendAppConfig
-import controllers.actions._
+import controllers.actions.*
 import models.UserAnswers
 import models.requests.User
 import org.scalatest.TryValues
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatestplus.play.PlaySpec
-import org.scalatestplus.play.guice._
+import org.scalatestplus.play.guice.*
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.inject.{Injector, bind}
@@ -40,7 +40,7 @@ trait SpecBase extends PlaySpec with GuiceOneAppPerSuite with TryValues with Moc
   final val ENGLISH = "en"
   final val WELSH   = "cy"
 
-  def emptyUserAnswers = TestUserAnswers.emptyUserAnswers
+  def emptyUserAnswers: UserAnswers = TestUserAnswers.emptyUserAnswers
 
   def injector: Injector = app.injector
 
@@ -50,9 +50,9 @@ trait SpecBase extends PlaySpec with GuiceOneAppPerSuite with TryValues with Moc
 
   def fakeRequest: FakeRequest[AnyContentAsEmpty.type] = FakeRequest("", "")
 
-  implicit def executionContext: ExecutionContext = injector.instanceOf[ExecutionContext]
+  given executionContext: ExecutionContext = injector.instanceOf[ExecutionContext]
 
-  implicit def messages: Messages = messagesApi.preferred(fakeRequest)
+  given messages: Messages = messagesApi.preferred(fakeRequest)
 
   private def applicationBuilderInterface(
     userAnswers: Option[UserAnswers],

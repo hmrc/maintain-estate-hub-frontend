@@ -30,7 +30,7 @@ import play.api.Application
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HttpResponse
 import views.html.closure.AdministrationPeriodEndDateView
 
@@ -47,8 +47,8 @@ class AdministrationPeriodEndDateControllerSpec extends SpecBase {
 
   private def applicationBuilder(userAnswers: UserAnswers): Application = {
 
-    when(fakeConnector.getDateOfDeath(any())(any(), any())).thenReturn(Future.successful(startDate))
-    when(fakeConnector.close(any(), any())(any(), any())).thenReturn(Future.successful(HttpResponse(OK, "")))
+    when(fakeConnector.getDateOfDeath(any())(using any(), any())).thenReturn(Future.successful(startDate))
+    when(fakeConnector.close(any(), any())(using any(), any())).thenReturn(Future.successful(HttpResponse(OK, "")))
 
     super
       .applicationBuilder(Some(userAnswers))
@@ -72,10 +72,9 @@ class AdministrationPeriodEndDateControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[AdministrationPeriodEndDateView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form)(request, messages).toString
+      contentAsString(result).mustEqual(view(form)(using request, messages).toString)
 
       application.stop()
     }
@@ -92,10 +91,9 @@ class AdministrationPeriodEndDateControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view(form.fill(validAnswer))(request, messages).toString
+      contentAsString(result).mustEqual(view(form.fill(validAnswer))(using request, messages).toString)
 
       application.stop()
     }
@@ -113,7 +111,7 @@ class AdministrationPeriodEndDateControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.closure.routes.ChangePersonalRepDetailsYesNoController
         .onPageLoad()
@@ -137,8 +135,7 @@ class AdministrationPeriodEndDateControllerSpec extends SpecBase {
 
       status(result) mustEqual BAD_REQUEST
 
-      contentAsString(result) mustEqual
-        view(boundForm)(request, messages).toString
+      contentAsString(result).mustEqual(view(boundForm)(using request, messages).toString)
 
       application.stop()
     }
@@ -156,7 +153,7 @@ class AdministrationPeriodEndDateControllerSpec extends SpecBase {
 
       val result = route(application, request).value
 
-      status(result) mustEqual SEE_OTHER
+      status(result).mustEqual(SEE_OTHER)
 
       redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
 

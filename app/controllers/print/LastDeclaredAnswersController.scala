@@ -37,7 +37,7 @@ class LastDeclaredAnswersController @Inject() (
   view: LastDeclaredAnswersView,
   print: PrintHelper,
   estatesConnector: EstatesConnector
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   def onPageLoad(): Action[AnyContent] = actions.authenticatedForUtr.async { implicit request =>

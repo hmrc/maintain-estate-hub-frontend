@@ -18,7 +18,7 @@
 
 @this()
 
-@(messageKey: String, id: String, isButton: Boolean = false)(implicit messages: Messages, request: RequestHeader)
+@(messageKey: String, id: String, isButton: Boolean = false)(using  messages: Messages, request: RequestHeader)
 
 <a id=@id href="#"
  @if(isButton) {

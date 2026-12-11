@@ -28,5 +28,5 @@ final case class AgentDeclaration(
 )
 
 object AgentDeclaration {
-  implicit lazy val formats: OFormat[AgentDeclaration] = Json.format[AgentDeclaration]
+  given formats: OFormat[AgentDeclaration] = Json.format[AgentDeclaration]
 }

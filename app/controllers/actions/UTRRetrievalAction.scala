@@ -28,12 +28,12 @@ import utils.Session
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class UTRRetrievalActionImpl @Inject() ()(implicit override val executionContext: ExecutionContext)
+class UTRRetrievalActionImpl @Inject() ()(using override val executionContext: ExecutionContext)
     extends UTRRetrievalAction with Logging {
 
   override def refine[A](request: DataRequest[A]): Future[Either[Result, DataRequestWithUTR[A]]] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     request.userAnswers.get(UTRPage) map { utr =>
       Future.successful(Right(DataRequestWithUTR(request.request, request.userAnswers, request.user, utr)))

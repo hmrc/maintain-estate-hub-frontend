@@ -80,7 +80,7 @@ class ConfirmationViewSpec extends ViewBehaviours {
       tvn = tvn,
       isAgent = true,
       isClosing = false
-    )(fakeRequest, messages)
+    )(using fakeRequest, messages)
 
     behave like confirmationPage(applyView)
 
@@ -95,7 +95,7 @@ class ConfirmationViewSpec extends ViewBehaviours {
       tvn = tvn,
       isAgent = true,
       isClosing = false
-    )(fakeRequest, messages)
+    )(using fakeRequest, messages)
 
     behave like confirmationPage(applyView)
   }
@@ -108,7 +108,7 @@ class ConfirmationViewSpec extends ViewBehaviours {
       tvn = tvn,
       isAgent = false,
       isClosing = true
-    )(fakeRequest, messages)
+    )(using fakeRequest, messages)
 
     behave like closingConfirmationPage(applyView)
   }

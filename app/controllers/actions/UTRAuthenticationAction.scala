@@ -30,15 +30,15 @@ import utils.Session
 import scala.concurrent.{ExecutionContext, Future}
 
 class UTRAuthenticationActionImpl @Inject() (val parser: BodyParsers.Default, service: EstateAuthenticationService)(
-  implicit override val executionContext: ExecutionContext
+  using val executionContext: ExecutionContext
 ) extends UTRAuthenticationAction with Logging {
 
   override def refine[A](request: DataRequest[A]): Future[Either[Result, DataRequestWithUTR[A]]] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     request.userAnswers.get(UTRPage) map { utr =>
-      service.authenticateForUtr(utr)(request, hc) map {
+      service.authenticateForUtr(utr)(using request, hc) map {
         case Left(redirect) => Left(redirect)
         case Right(b)       =>
           Right(DataRequestWithUTR(b.request, b.userAnswers, b.user, utr))

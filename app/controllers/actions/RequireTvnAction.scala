@@ -26,7 +26,7 @@ import play.api.mvc.{ActionRefiner, Result}
 
 import scala.concurrent.{ExecutionContext, Future}
 
-class RequireTvnActionImpl @Inject() (implicit val executionContext: ExecutionContext) extends RequireTvnAction {
+class RequireTvnActionImpl @Inject() ()(using val executionContext: ExecutionContext) extends RequireTvnAction {
 
   override protected def refine[A](request: DataRequestWithUTR[A]): Future[Either[Result, TvnRequest[A]]] =
     Future.successful((for {

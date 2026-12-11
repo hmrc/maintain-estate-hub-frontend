@@ -18,9 +18,9 @@ package connectors
 
 import java.time.LocalDate
 import base.SpecBase
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import generators.Generators
-import models.http._
+import models.http.*
 import models.{AddressType, NameType}
 import org.scalatest.concurrent.ScalaFutures
 import org.scalatest.matchers.must.Matchers
@@ -28,7 +28,7 @@ import org.scalatest.{Inside, OptionValues}
 import org.scalatestplus.play.PlaySpec
 import play.api.http.Status
 import play.api.libs.json.Json
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.WireMockHelper
 
@@ -46,7 +46,7 @@ class EstatesConnectorSpec
     with ScalaFutures
     with Inside {
 
-  implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   private def getEstateUrl(utr: String): String            = s"/estates/$utr"
   private def getTransformedEstateUrl(utr: String): String = s"/estates/$utr/transformed"
@@ -62,7 +62,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -103,7 +103,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -132,7 +132,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -161,7 +161,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -191,7 +191,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -267,7 +267,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -308,7 +308,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -337,7 +337,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -366,7 +366,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -396,7 +396,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -476,7 +476,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -501,7 +501,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -532,7 +532,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -556,7 +556,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -587,7 +587,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -612,7 +612,7 @@ class EstatesConnectorSpec
             Seq(
               "microservice.services.estates.port" -> server.port(),
               "auditing.enabled"                   -> false
-            ): _*
+            )*
           )
           .build()
 

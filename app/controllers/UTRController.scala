@@ -16,7 +16,7 @@
 
 package controllers
 
-import controllers.actions._
+import controllers.actions.*
 import forms.UTRFormProvider
 import javax.inject.Inject
 import models.UserAnswers
@@ -37,7 +37,7 @@ class UTRController @Inject() (
   formProvider: UTRFormProvider,
   val controllerComponents: MessagesControllerComponents,
   view: UTRView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form = formProvider()
@@ -50,7 +50,7 @@ class UTRController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors))),
         utr =>
           for {
             _                 <- sessionRepository.resetCache(request.user.internalId)

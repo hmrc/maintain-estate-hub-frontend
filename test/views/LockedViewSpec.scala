@@ -27,7 +27,7 @@ class LockedViewSpec extends ViewBehaviours {
 
     val view = viewFor[LockedView](Some(emptyUserAnswers))
 
-    val applyView = view.apply(utr)(fakeRequest, messages)
+    val applyView = view.apply(utr)(using fakeRequest, messages)
 
     behave like normalPageTitleWithCaption(applyView, "locked", utr, "p1", "p2", "link1")
 

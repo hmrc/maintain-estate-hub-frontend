@@ -33,13 +33,13 @@ class IndexController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   actions: Actions,
   repository: SessionRepository
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   def onPageLoad(): Action[AnyContent] = actions.authWithSession.async { implicit request =>
     request.user.enrolments.enrolments
-      .find(_.key equals "HMRC-TERS-ORG")
-      .flatMap(_.identifiers.find(_.key equals "SAUTR"))
+      .find(_.key.equals("HMRC-TERS-ORG"))
+      .flatMap(_.identifiers.find(_.key.equals("SAUTR")))
       .map(_.value)
       .fold {
         logger.info(

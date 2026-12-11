@@ -17,8 +17,9 @@
 package forms.declaration
 
 import forms.Validation
-import forms.helpers.FormHelper._
+import forms.helpers.FormHelper.*
 import models.declaration.IndividualDeclaration
+import org.apache.pekko.japi.Option.some
 import play.api.data.Form
 import play.api.data.Forms.{mapping, optional}
 
@@ -34,7 +35,7 @@ class IndividualDeclarationFormProvider extends DeclarationFormProvider {
               firstError(regexp(Validation.emailRegex, "declaration.error.email.invalid"))
             )
         ).transform(emptyToNone, identity[Option[String]])
-      )(IndividualDeclaration.apply)(IndividualDeclaration.unapply)
+      )(IndividualDeclaration.apply)(ia => some((ia.name, ia.email)))
     )
 
 }

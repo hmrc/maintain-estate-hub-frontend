@@ -22,5 +22,5 @@ import play.api.libs.json.{Json, OFormat}
 final case class IndividualDeclaration(name: NameType, email: Option[String])
 
 object IndividualDeclaration {
-  implicit lazy val formats: OFormat[IndividualDeclaration] = Json.format[IndividualDeclaration]
+  given formats: OFormat[IndividualDeclaration] = Json.format[IndividualDeclaration]
 }

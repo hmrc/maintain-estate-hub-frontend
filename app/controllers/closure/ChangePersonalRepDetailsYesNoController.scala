@@ -18,7 +18,7 @@ package controllers.closure
 
 import com.google.inject.Inject
 import config.FrontendAppConfig
-import controllers.actions._
+import controllers.actions.*
 import forms.YesNoFormProvider
 import pages.closure.ChangePersonalRepDetailsYesNoPage
 import play.api.data.Form
@@ -39,7 +39,7 @@ class ChangePersonalRepDetailsYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: ChangePersonalRepDetailsYesNoView,
   config: FrontendAppConfig
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport {
 
   val form: Form[Boolean] = yesNoFormProvider.withPrefix("closure.changePersonalRepDetailsYesNo")
@@ -57,7 +57,7 @@ class ChangePersonalRepDetailsYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors))),
         value =>
           for {
             updatedAnswers <- Future.fromTry(request.userAnswers.set(ChangePersonalRepDetailsYesNoPage, value))

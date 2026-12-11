@@ -20,11 +20,11 @@ import viewmodels.{AnswerRow, AnswerSection}
 
 object ImplicitConverters {
 
-  implicit class AnswerSectionToOption(answerRow: AnswerSection) {
+  extension (answerRow: AnswerSection) {
     def toOption = Some(answerRow)
   }
 
-  implicit class AnswerRowToOption(answerRow: AnswerRow) {
+  extension (answerRow: AnswerRow) {
     def toOption = Some(answerRow)
   }
 

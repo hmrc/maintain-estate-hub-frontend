@@ -29,7 +29,7 @@ class EstateNotClaimedViewSpec extends ViewBehaviours {
 
   private val view: EstateNotClaimedView = application.injector.instanceOf[EstateNotClaimedView]
 
-  private val applyView: HtmlFormat.Appendable = view.apply(utr = fakeUtr)(fakeRequest, messages)
+  private val applyView: HtmlFormat.Appendable = view.apply(utr = fakeUtr)(using fakeRequest, messages)
 
   "Estate not claimed view" when {
 

@@ -29,19 +29,19 @@ import javax.inject.Inject
 
 import scala.util.Try
 
-class AnswersFormatters @Inject() (languageUtils: LanguageUtils)(implicit countryOptions: CountryOptions) {
+class AnswersFormatters @Inject() (languageUtils: LanguageUtils)(using countryOptions: CountryOptions) {
 
-  def date(date: LocalDate)(implicit messages: Messages): Html =
+  def date(date: LocalDate)(using messages: Messages): Html =
     HtmlFormat.escape(languageUtils.Dates.formatDate(date))
 
-  def yesOrNo(answer: Boolean)(implicit messages: Messages): Html =
+  def yesOrNo(answer: Boolean)(using messages: Messages): Html =
     if (answer) {
       HtmlFormat.escape(messages("site.yes"))
     } else {
       HtmlFormat.escape(messages("site.no"))
     }
 
-  def address(address: AddressType)(implicit messages: Messages): Html = {
+  def address(address: AddressType)(using messages: Messages): Html = {
 
     val lines = address.postCode match {
       case Some(x) if AddressType.isUK(address) =>
@@ -70,12 +70,12 @@ class AnswersFormatters @Inject() (languageUtils: LanguageUtils)(implicit countr
     escape(formatted)
   }
 
-  private def country(code: String)(implicit messages: Messages): Html =
+  private def country(code: String)(using messages: Messages): Html =
     HtmlFormat.escape(countryOptions.options().find(_.value.equals(code)).map(_.label).getOrElse(""))
 
   def utr(answer: String): Html = HtmlFormat.escape(answer)
 
-  def passportOrIdCard(passport: PassportType)(implicit messages: Messages): Html = {
+  def passportOrIdCard(passport: PassportType)(using messages: Messages): Html = {
     val lines =
       Seq(
         country(passport.countryOfIssue),

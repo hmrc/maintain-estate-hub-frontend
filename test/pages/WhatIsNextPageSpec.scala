@@ -19,7 +19,7 @@ package pages
 import java.time.LocalDate
 
 import models.{UserAnswers, WhatIsNext}
-import models.WhatIsNext._
+import models.WhatIsNext.*
 import pages.behaviours.PageBehaviours
 import pages.closure.{
   AdministrationPeriodEndDatePage, ChangePersonalRepDetailsYesNoPage, HasAdministrationPeriodEndedYesNoPage

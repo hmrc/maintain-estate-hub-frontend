@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.routes._
+@import controllers.routes.*
 @import models.Mode
 @import views.html.components.{InputText, SubmitButton, ErrorSummary, Heading, Link}
 
@@ -25,11 +25,10 @@
     inputText: InputText,
     errorSummary: ErrorSummary,
     submitButton: SubmitButton,
-    govukHint: GovukHint,
-    link: Link
+    govukHint: GovukHint
 )
 
-@(form: Form[_])(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?])(using  request: RequestHeader, messages: Messages)
 
 @optionalHtmlContent = {<p>@messages("UTR.linkMessage") <a href="https://www.gov.uk/find-lost-utr-number" rel="noopener noreferrer" target="_blank">@messages("UTR.linkText")</a>.</p>}
 
@@ -38,7 +37,7 @@
     showBackLink = true
     ) {
 
-    @formHelper(action = UTRController.onSubmit(), Symbol("autoComplete") -> "off") {
+    @formHelper(action = controllers.routes.UTRController.onSubmit(), Symbol("autoComplete") -> "off") {
 
         @errorSummary(form.errors)
 

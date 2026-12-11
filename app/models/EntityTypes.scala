@@ -18,13 +18,13 @@ package models
 
 import java.time.LocalDate
 
-import play.api.libs.functional.syntax._
-import play.api.libs.json._
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.*
 
 case class EntitiesType(personalRepresentative: PersonalRepresentativeType, deceased: EstateWillType)
 
 object EntitiesType {
-  implicit val entitiesTypeFormat: Format[EntitiesType] = Json.format[EntitiesType]
+  given entitiesTypeFormat: Format[EntitiesType] = Json.format[EntitiesType]
 }
 
 case class PersonalRepresentativeType(
@@ -33,7 +33,7 @@ case class PersonalRepresentativeType(
 )
 
 object PersonalRepresentativeType {
-  implicit val personalRepFormats: Format[PersonalRepresentativeType] = Json.format[PersonalRepresentativeType]
+  given personalRepFormats: Format[PersonalRepresentativeType] = Json.format[PersonalRepresentativeType]
 }
 
 case class EstatePerRepIndType(
@@ -48,7 +48,7 @@ case class EstatePerRepIndType(
 )
 
 object EstatePerRepIndType {
-  implicit val estatePerRepIndTypeFormat: Format[EstatePerRepIndType] = Json.format[EstatePerRepIndType]
+  given estatePerRepIndTypeFormat: Format[EstatePerRepIndType] = Json.format[EstatePerRepIndType]
 }
 
 case class EstatePerRepOrgType(
@@ -62,7 +62,7 @@ case class EstatePerRepOrgType(
 )
 
 object EstatePerRepOrgType {
-  implicit val estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
+  given estatePerRepOrgTypeFormat: Format[EstatePerRepOrgType] = Json.format[EstatePerRepOrgType]
 }
 
 case class EstateWillType(
@@ -76,9 +76,9 @@ case class EstateWillType(
 )
 
 object EstateWillType {
-  implicit val writes: Writes[EstateWillType] = Json.writes[EstateWillType]
+  given writes: Writes[EstateWillType] = Json.writes[EstateWillType]
 
-  implicit val reads: Reads[EstateWillType] =
+  given reads: Reads[EstateWillType] =
     ((__ \ "name").read[NameType] and
       (__ \ "dateOfBirth").readNullable[LocalDate] and
       (__ \ "dateOfDeath").read[LocalDate] and

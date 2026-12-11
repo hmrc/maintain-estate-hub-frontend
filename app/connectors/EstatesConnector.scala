@@ -20,9 +20,10 @@ import config.FrontendAppConfig
 import models.declaration.VariationResponse
 import models.http.{EstateResponse, EstateStatusReads}
 import play.api.libs.json.{JsSuccess, JsValue, Json}
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps}
+import play.api.libs.ws.writeableOf_JsValue
 
 import java.time.LocalDate
 import javax.inject.Inject
@@ -42,33 +43,33 @@ class EstatesConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig)
 
   private def clearTransformationsUrl(utr: String) = s"${config.estatesUrl}/estates/$utr/clear-transformations"
 
-  def getEstate(utr: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[EstateResponse] = {
+  def getEstate(utr: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[EstateResponse] = {
     val fullUrl = getEstateUrl(utr)
-    http.get(url"$fullUrl").execute[EstateResponse](EstateStatusReads.httpReads, ec)
+    http.get(url"$fullUrl").execute[EstateResponse](using EstateStatusReads.httpReads, ec)
   }
 
-  def getTransformedEstate(utr: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[EstateResponse] = {
+  def getTransformedEstate(utr: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[EstateResponse] = {
     val fullUrl = getTransformedEstateUrl(utr)
-    http.get(url"$fullUrl").execute[EstateResponse](EstateStatusReads.httpReads, ec)
+    http.get(url"$fullUrl").execute[EstateResponse](using EstateStatusReads.httpReads, ec)
   }
 
-  def declare(utr: String, payload: JsValue)(implicit
+  def declare(utr: String, payload: JsValue)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse] = {
     val fullUrl = declareUrl(utr)
-    http.post(url"$fullUrl").withBody(payload).execute[VariationResponse](VariationResponse.httpReads, ec)
+    http.post(url"$fullUrl").withBody(payload).execute[VariationResponse](using VariationResponse.httpReads, ec)
   }
 
   def close(
     utr: String,
     closeDate: LocalDate
-  )(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] = {
+  )(using hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] = {
     val fullUrl = closeUrl(utr)
     http.post(url"$fullUrl").withBody(Json.toJson(closeDate)).execute[HttpResponse]
   }
 
-  def getDateOfDeath(utr: String)(implicit hc: HeaderCarrier, ex: ExecutionContext): Future[LocalDate] = {
+  def getDateOfDeath(utr: String)(using hc: HeaderCarrier, ex: ExecutionContext): Future[LocalDate] = {
     val fullUrl = getDateOfDeathUrl(utr)
 
     http
@@ -80,7 +81,7 @@ class EstatesConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig)
       })
   }
 
-  def clearTransformations(utr: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] = {
+  def clearTransformations(utr: String)(using hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] = {
     val fullUrl = clearTransformationsUrl(utr)
     http.post(url"$fullUrl").execute[HttpResponse]
   }

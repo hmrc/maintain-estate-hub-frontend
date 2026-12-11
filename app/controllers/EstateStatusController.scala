@@ -19,7 +19,7 @@ package controllers
 import connectors.{EstatesConnector, EstatesStoreConnector}
 import controllers.actions.Actions
 import javax.inject.Inject
-import models.http._
+import models.http.*
 import models.requests.DataRequest
 import pages.UTRPage
 import play.api.Logging
@@ -28,7 +28,7 @@ import play.api.mvc.{Action, AnyContent, MessagesControllerComponents, Result}
 import uk.gov.hmrc.auth.core.AffinityGroup.Agent
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import utils.Session
-import views.html._
+import views.html.*
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -43,7 +43,7 @@ class EstateStatusController @Inject() (
   lockedView: LockedView,
   problemWithServiceView: ProblemWithServiceView,
   accountNotLinkedView: AccountNotLinkedView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   def checkStatus(): Action[AnyContent] = actions.authWithData.async { implicit request =>
@@ -97,10 +97,10 @@ class EstateStatusController @Inject() (
     }
   }
 
-  private def isAgentUser(implicit request: DataRequest[AnyContent]): Boolean =
+  private def isAgentUser(using request: DataRequest[AnyContent]): Boolean =
     request.user.affinityGroup == Agent
 
-  private def tryToPlayback(utr: String)(implicit request: DataRequest[AnyContent]): Future[Result] = {
+  private def tryToPlayback(utr: String)(using request: DataRequest[AnyContent]): Future[Result] = {
     logger.info(s"[Session ID: ${Session.id(hc)}][UTR: $utr] getting estate for $utr")
     connector.getEstate(utr) flatMap {
       case Processed(estate, _) =>
@@ -125,7 +125,7 @@ class EstateStatusController @Inject() (
     }
   }
 
-  private def enforceUtr()(block: String => Future[Result])(implicit request: DataRequest[AnyContent]): Future[Result] =
+  private def enforceUtr()(block: String => Future[Result])(using request: DataRequest[AnyContent]): Future[Result] =
     request.userAnswers.get(UTRPage) match {
       case None      =>
         logger.info(s"[Session ID: ${Session.id(hc)}] no UTR in user answers, redirecting to ask for it")

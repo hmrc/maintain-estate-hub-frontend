@@ -29,7 +29,7 @@ class AccountNotLinkedViewSpec extends ViewBehaviours {
 
     val view = application.injector.instanceOf[AccountNotLinkedView]
 
-    val applyView = view.apply(fakeUtr)(fakeRequest, messages)
+    val applyView = view.apply(fakeUtr)(using fakeRequest, messages)
 
     behave like pageWithBackLink(applyView)
 

@@ -32,8 +32,8 @@ class AgencyRegisteredAddressInternationalViewSpec extends InternationalAddressV
 
     val view = viewFor[AgencyRegisteredAddressInternationalView](Some(emptyUserAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, Seq())(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, Seq())(using fakeRequest, messages)
 
     behave like normalPage(applyView(form), messageKeyPrefix)
 

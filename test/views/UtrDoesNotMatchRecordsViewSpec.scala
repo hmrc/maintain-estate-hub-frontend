@@ -29,7 +29,7 @@ class UtrDoesNotMatchRecordsViewSpec extends ViewBehaviours {
 
       val view = application.injector.instanceOf[UtrDoesNotMatchRecordsView]
 
-      val applyView = view.apply(isAgent = true)(fakeRequest, messages)
+      val applyView = view.apply(isAgent = true)(using fakeRequest, messages)
 
       behave like pageWithBackLink(applyView)
 
@@ -53,7 +53,7 @@ class UtrDoesNotMatchRecordsViewSpec extends ViewBehaviours {
 
       val view = application.injector.instanceOf[UtrDoesNotMatchRecordsView]
 
-      val applyView = view.apply(isAgent = false)(fakeRequest, messages)
+      val applyView = view.apply(isAgent = false)(using fakeRequest, messages)
 
       behave like pageWithBackLink(applyView)
 

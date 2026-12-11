@@ -21,13 +21,14 @@ import config.FrontendAppConfig
 import play.api.Logging
 import play.api.libs.json.JsValue
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpReads, HttpResponse, StringContextOps}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import utils.Session
 
 import scala.concurrent.{ExecutionContext, Future}
+import play.api.libs.ws.writeableOf_JsValue
 
 class TestUserConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig) {
 
@@ -35,21 +36,21 @@ class TestUserConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig
 
   object InsertedReads {
 
-    implicit lazy val httpReads: HttpReads[Unit] =
+    given httpReads: HttpReads[Unit] =
       (method: String, url: String, response: HttpResponse) =>
         // Ignore the response from enrolment-store-stub
         ()
 
   }
 
-  def insert(user: JsValue)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Unit] = {
+  def insert(user: JsValue)(using hc: HeaderCarrier, ec: ExecutionContext): Future[Unit] = {
     val headers = Seq(
       ("content-type", "application/json")
     )
-    http.post(url"$dataUrl").setHeader(headers: _*).withBody(user).execute[Unit](InsertedReads.httpReads, ec)
+    http.post(url"$dataUrl").setHeader(headers*).withBody(user).execute[Unit](using InsertedReads.httpReads, ec)
   }
 
-  def delete()(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] =
+  def delete()(using hc: HeaderCarrier, ec: ExecutionContext): Future[HttpResponse] =
     http.delete(url"$dataUrl").execute[HttpResponse]
 
 }
@@ -57,7 +58,7 @@ class TestUserConnector @Inject() (http: HttpClientV2, config: FrontendAppConfig
 class EnrolmentStoreStubController @Inject() (
   connector: TestUserConnector,
   val controllerComponents: MessagesControllerComponents
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with Logging {
 
   def insertTestUserIntoEnrolmentStore(): Action[JsValue] = Action.async(parse.json) { implicit request =>

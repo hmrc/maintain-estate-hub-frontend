@@ -24,9 +24,9 @@ import javax.inject.Inject
 
 class DeceasedPersonPrinter @Inject() (answerRowConverter: AnswerRowConverter) {
 
-  import ImplicitConverters._
+  import ImplicitConverters.*
 
-  def deceasedPerson(deceasedPerson: EstateWillType)(implicit messages: Messages): Option[AnswerSection] = {
+  def deceasedPerson(deceasedPerson: EstateWillType)(using messages: Messages): Option[AnswerSection] = {
 
     val bound = answerRowConverter.bind(deceasedPerson.name.displayName)
 

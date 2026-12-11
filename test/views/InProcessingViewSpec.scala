@@ -31,7 +31,7 @@ class InProcessingViewSpec extends ViewBehaviours {
 
       val view = application.injector.instanceOf[InProcessingView]
 
-      val applyView = view.apply(fakeUtr, isAgent = true)(fakeRequest, messages)
+      val applyView = view.apply(fakeUtr, isAgent = true)(using fakeRequest, messages)
 
       behave like pageWithBackLink(applyView)
 
@@ -56,7 +56,7 @@ class InProcessingViewSpec extends ViewBehaviours {
 
       val view = application.injector.instanceOf[InProcessingView]
 
-      val applyView = view.apply(fakeUtr, isAgent = false)(fakeRequest, messages)
+      val applyView = view.apply(fakeUtr, isAgent = false)(using fakeRequest, messages)
 
       behave like pageWithBackLink(applyView)
 

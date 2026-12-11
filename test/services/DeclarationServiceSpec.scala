@@ -51,7 +51,7 @@ class DeclarationServiceSpec extends SpecBase with ScalaFutures with EitherValue
     email = None
   )
 
-  implicit val hc: HeaderCarrier = HeaderCarrier()
+  given hc: HeaderCarrier = HeaderCarrier()
 
   "Declaration service" when {
 
@@ -59,7 +59,7 @@ class DeclarationServiceSpec extends SpecBase with ScalaFutures with EitherValue
 
       "return TVN response when no errors" in {
 
-        when(mockConnector.declare(any[String], any[JsValue])(any(), any()))
+        when(mockConnector.declare(any[String], any[JsValue])(using any(), any()))
           .thenReturn(Future.successful(TVN("123456")))
 
         val app = applicationBuilder()
@@ -75,7 +75,7 @@ class DeclarationServiceSpec extends SpecBase with ScalaFutures with EitherValue
 
       "return InternalServerError when errors" in {
 
-        when(mockConnector.declare(any[String], any[JsValue])(any(), any()))
+        when(mockConnector.declare(any[String], any[JsValue])(using any(), any()))
           .thenReturn(Future.successful(InternalServerError))
 
         val app = applicationBuilder()
@@ -95,7 +95,7 @@ class DeclarationServiceSpec extends SpecBase with ScalaFutures with EitherValue
 
       "return TVN response when no errors" in {
 
-        when(mockConnector.declare(any[String], any[JsValue])(any(), any()))
+        when(mockConnector.declare(any[String], any[JsValue])(using any(), any()))
           .thenReturn(Future.successful(TVN("123456")))
 
         val app = applicationBuilder()
@@ -120,7 +120,7 @@ class DeclarationServiceSpec extends SpecBase with ScalaFutures with EitherValue
 
       "return InternalServerError when errors" in {
 
-        when(mockConnector.declare(any[String], any[JsValue])(any(), any()))
+        when(mockConnector.declare(any[String], any[JsValue])(using any(), any()))
           .thenReturn(Future.successful(InternalServerError))
 
         val app = applicationBuilder()

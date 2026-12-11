@@ -19,7 +19,6 @@
 @import views.html.components.{SubmitButton, ErrorSummary, InputYesNo}
 
 @this(
-        appConfig: FrontendAppConfig,
         main_template: MainTemplate,
         formHelper: FormWithCSRF,
         errorSummary: ErrorSummary,
@@ -27,7 +26,7 @@
         submitButton: SubmitButton
 )
 
-@(form: Form[_], onSubmit: Call)(implicit request: RequestHeader, messages: Messages)
+@(form: Form[?], onSubmit: Call)(using   request: RequestHeader, messages: Messages)
 
 @main_template(
     title = s"${errorPrefix(form)}${messages("agencyRegisteredAddressUkYesNo.title")}",

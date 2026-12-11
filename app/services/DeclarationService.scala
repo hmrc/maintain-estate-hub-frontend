@@ -18,7 +18,7 @@ package services
 
 import com.google.inject.{ImplementedBy, Inject}
 import connectors.EstatesConnector
-import models.declaration._
+import models.declaration.*
 import models.requests.AgentRequestWithAddress
 import play.api.libs.json.Json
 import uk.gov.hmrc.http.HeaderCarrier
@@ -27,7 +27,7 @@ import scala.concurrent.{ExecutionContext, Future}
 
 class DeclarationServiceImpl @Inject() (connector: EstatesConnector) extends DeclarationService {
 
-  override def declare(utr: String, declaration: IndividualDeclaration)(implicit
+  override def declare(utr: String, declaration: IndividualDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse] = {
@@ -41,12 +41,12 @@ class DeclarationServiceImpl @Inject() (connector: EstatesConnector) extends Dec
     connector.declare(utr, Json.toJson(payload))
   }
 
-  override def declare(agentRequest: AgentRequestWithAddress[_], declaration: AgentDeclaration)(implicit
+  override def declare(agentRequest: AgentRequestWithAddress[?], declaration: AgentDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse] = {
 
-    import models.Implicits._
+    import models.Implicits.*
 
     val arn        = agentRequest.user.agentReferenceNumber
     val address    = agentRequest.address
@@ -71,12 +71,12 @@ class DeclarationServiceImpl @Inject() (connector: EstatesConnector) extends Dec
 @ImplementedBy(classOf[DeclarationServiceImpl])
 trait DeclarationService {
 
-  def declare(utr: String, declaration: IndividualDeclaration)(implicit
+  def declare(utr: String, declaration: IndividualDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse]
 
-  def declare(agentRequest: AgentRequestWithAddress[_], declaration: AgentDeclaration)(implicit
+  def declare(agentRequest: AgentRequestWithAddress[?], declaration: AgentDeclaration)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): Future[VariationResponse]

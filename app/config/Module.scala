@@ -18,7 +18,7 @@ package config
 
 import com.google.inject.AbstractModule
 import config.annotations.NonUKCountries
-import controllers.actions._
+import controllers.actions.*
 import repositories.{DefaultSessionRepository, SessionRepository}
 import services.{EstateAuthenticationService, EstateAuthenticationServiceImpl}
 import utils.countryOptions.{CountryOptions, CountryOptionsNonUK}

@@ -28,7 +28,7 @@ import org.mockito.Mockito.when
 import pages.{SubmissionDatePage, TVNPage}
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolments}
 import views.html.confirmation.ConfirmationView
 
@@ -58,7 +58,7 @@ class ConfirmationControllerSpec extends SpecBase {
         correspondenceAddress = FakeData.correspondenceAddressUk
       )
 
-      when(fakeConnector.getTransformedEstate(any())(any(), any()))
+      when(fakeConnector.getTransformedEstate(any())(using any(), any()))
         .thenReturn(Future.successful(Processed(data, "formBundleNo")))
 
       val application = applicationBuilder(userAnswers = Some(playbackAnswers))
@@ -73,10 +73,11 @@ class ConfirmationControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[ConfirmationView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view("Adam Conder", fakeTvn, isAgent = false, isClosing = false)(request, messages).toString
+      contentAsString(result).mustEqual(
+        view("Adam Conder", fakeTvn, isAgent = false, isClosing = false)(using request, messages).toString
+      )
 
       application.stop()
     }
@@ -92,7 +93,7 @@ class ConfirmationControllerSpec extends SpecBase {
         trustEndDate = Some(LocalDate.parse("2020-08-06"))
       )
 
-      when(fakeConnector.getTransformedEstate(any())(any(), any()))
+      when(fakeConnector.getTransformedEstate(any())(using any(), any()))
         .thenReturn(Future.successful(Processed(data, "formBundleNo")))
 
       val application = applicationBuilderForUser(
@@ -109,10 +110,11 @@ class ConfirmationControllerSpec extends SpecBase {
 
       val view = application.injector.instanceOf[ConfirmationView]
 
-      status(result) mustEqual OK
+      status(result).mustEqual(OK)
 
-      contentAsString(result) mustEqual
-        view("Adam Conder", fakeTvn, isAgent = true, isClosing = true)(request, messages).toString
+      contentAsString(result).mustEqual(
+        view("Adam Conder", fakeTvn, isAgent = true, isClosing = true)(using request, messages).toString
+      )
 
       application.stop()
     }

@@ -30,17 +30,17 @@ case class AgentDetails(
 )
 
 object AgentDetails {
-  implicit val agentDetailsFormat: Format[AgentDetails] = Json.format[AgentDetails]
+  given agentDetailsFormat: Format[AgentDetails] = Json.format[AgentDetails]
 }
 
 case class Declaration(name: NameType)
 
 object Declaration {
-  implicit val declarationFormat: Format[Declaration] = Json.format[Declaration]
+  given declarationFormat: Format[Declaration] = Json.format[Declaration]
 }
 
 case class DeclarationForApi(declaration: Declaration, agentDetails: Option[AgentDetails], endDate: Option[LocalDate])
 
 object DeclarationForApi {
-  implicit val declarationForApiFormat: Format[DeclarationForApi] = Json.format[DeclarationForApi]
+  given declarationForApiFormat: Format[DeclarationForApi] = Json.format[DeclarationForApi]
 }
